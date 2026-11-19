@@ -1,5 +1,6 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect, useMemo, useState } from "react";
-import { Loader2, Mail, Phone, MapPin, FileDown, Search, X, MessageCircle, Save, CalendarCheck, Download, Archive } from "lucide-react";
+import { Mail, Phone, MapPin, FileDown, Search, X, MessageCircle, Save, CalendarCheck, Download, Archive } from "lucide-react";
 import { CopyButton } from "@/components/terrevolt/CopyableContactLink";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -249,7 +250,7 @@ export default function AdminContactRequests() {
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-12 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#0d3b2e]" /></div>
+          <div className="p-12 flex justify-center"><TerreVoltLoader size={48} /></div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-[#6c757d]">
             {rows.length === 0 ? "Nog geen aanvragen." : "Geen aanvragen gevonden met deze filters."}

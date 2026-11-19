@@ -1,3 +1,4 @@
+import { LoadingImage } from "@/components/LoadingImage";
 import { ArrowRight, Server, Cpu, Zap, Cable, Gauge, ClipboardCheck, Building2, Layers, Boxes, ShieldCheck, CalendarClock, MessageCircle, PackageCheck } from "lucide-react";
 import { Header } from "@/components/terrevolt/Header";
 import { StickySubnav } from "@/components/terrevolt/StickySubnav";
@@ -123,7 +124,7 @@ const Stationsrenovatie = () => {
                   >
                     {"image" in item && item.image && (
                       <div className="relative aspect-[4/3] overflow-hidden">
-                        <img src={item.image.src} alt={item.image.alt} loading="lazy" style={{ objectPosition: item.image.position }} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <LoadingImage src={item.image.src} alt={item.image.alt} loading="lazy" style={{ objectPosition: item.image.position }} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         <span className="absolute bottom-3 left-3 bg-[#0d3b2e]/85 text-[#9ed42e] text-xs tracking-wider uppercase px-3 py-1 rounded-full">Uitgevoerd project</span>
                       </div>
                     )}
@@ -161,7 +162,7 @@ const Stationsrenovatie = () => {
                   >
                     {"image" in item && item.image && (
                       <div className="relative aspect-[4/3] overflow-hidden">
-                        <img src={item.image.src} alt={item.image.alt} loading="lazy" style={{ objectPosition: item.image.position }} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <LoadingImage src={item.image.src} alt={item.image.alt} loading="lazy" style={{ objectPosition: item.image.position }} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         <span className="absolute bottom-3 left-3 bg-[#0d3b2e]/85 text-[#9ed42e] text-xs tracking-wider uppercase px-3 py-1 rounded-full">Uitgevoerd project</span>
                       </div>
                     )}

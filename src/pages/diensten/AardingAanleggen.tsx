@@ -1,3 +1,4 @@
+import { LoadingImage } from "@/components/LoadingImage";
 import { ArrowRight, Building2, Camera, CheckCircle2, Clock, Euro, Factory, FileCheck, Gauge, Home, MapPin, MessageCircle, Phone, Plug, ShieldCheck, Wrench, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/terrevolt/Footer";
@@ -248,7 +249,7 @@ const AardingAanleggen = () => {
               </div>
 
               <div className="relative">
-                <img
+                <LoadingImage
                   src={aardpenEigenFoto.url}
                   alt="TerreVolt-monteur slaat aardpennen in een bouwput"
                   width={1200}
@@ -339,7 +340,7 @@ const AardingAanleggen = () => {
                 </Link>
               </div>
               <div className="order-1 lg:order-2">
-                <img
+                <LoadingImage
                   src={aardpenFoto.url}
                   alt="TerreVolt-monteur slaat een aardpen in een sleuf"
                   width={1200}
@@ -441,7 +442,7 @@ const AardingAanleggen = () => {
                   ))}
                 </div>
               </div>
-              <img
+              <LoadingImage
                 src={meterkastFoto}
                 alt="Meterkast controleren voor aardpen slaan en aarding meten"
                 width={1280}
@@ -456,7 +457,7 @@ const AardingAanleggen = () => {
         <section id="meetrapport" className="py-16 md:py-24 bg-[#0d3b2e] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-              <img
+              <LoadingImage
                 src={meetrapportFoto.url}
                 alt="Digitale aardmeter meet 1,97 ohm tijdens aardingsmeting door TerreVolt"
                 width={1440}

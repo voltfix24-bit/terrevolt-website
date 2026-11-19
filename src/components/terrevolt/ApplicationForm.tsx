@@ -1,7 +1,8 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useRef, useState } from "react";
 import { secureUpload } from "@/lib/secureUpload";
 import { z } from "zod";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -293,7 +294,7 @@ export const ApplicationForm = ({ defaultProfile, source = "werken_bij_form", id
         disabled={submitting}
         className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg bg-[#0d3b2e] px-6 font-medium text-white transition-colors hover:bg-[#0a2f24] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ed42e] focus-visible:ring-offset-2 sm:w-auto"
       >
-        {submitting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Send className="h-5 w-5" aria-hidden="true" />}
+        {submitting ? <TerreVoltLoader size={20} label="Versturen…" className="shrink-0" /> : <Send className="h-5 w-5" aria-hidden="true" />}
         {submitting ? "Versturen…" : "Verstuur sollicitatie"}
       </button>
     </form>

@@ -1,7 +1,8 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect, useRef, useState } from "react";
 import { secureUpload } from "@/lib/secureUpload";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, Phone, Mail, MapPin, Upload, Loader2, Network, HardHat, Factory, Briefcase, Users, ShieldCheck, ClipboardCheck, MessageSquare, Cable, BadgeCheck, CheckCircle2, AlertCircle, X, Zap } from "lucide-react";
+import { ArrowRight, Phone, Mail, MapPin, Upload, Network, HardHat, Factory, Briefcase, Users, ShieldCheck, ClipboardCheck, MessageSquare, Cable, BadgeCheck, CheckCircle2, AlertCircle, X, Zap } from "lucide-react";
 import { z } from "zod";
 import { Header } from "@/components/terrevolt/Header";
 import { StickySubnav } from "@/components/terrevolt/StickySubnav";
@@ -775,7 +776,7 @@ const Contact = () => {
                     >
                       {submitting ? (
                         <>
-                          <Loader2 className="w-5 h-5 animate-spin" />
+                          <TerreVoltLoader size={20} label="Versturen…" className="shrink-0" />
                           <span>Aanvraag versturen…</span>
                         </>
                       ) : (

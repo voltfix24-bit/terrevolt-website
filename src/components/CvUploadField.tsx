@@ -1,5 +1,6 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, FileCheck2, Loader2, Upload, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileCheck2, Upload, X } from "lucide-react";
 
 const ALLOWED_EXTS = ["pdf", "doc", "docx", "jpg", "jpeg", "png"] as const;
 const ALLOWED_MIMES = [
@@ -164,11 +165,8 @@ export const CvUploadField = ({
       {uploading && (
         <div className="mt-3" role="status" aria-live="polite">
           <div className="flex items-center gap-2 text-xs text-[#0d3b2e] mb-1.5">
-            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            <TerreVoltLoader size={20} label="Bestand uploaden" className="shrink-0" />
             <span>Bestand uploaden…</span>
-          </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200">
-            <div className="h-full w-1/3 bg-[#9ed42e] rounded-full animate-progress" />
           </div>
         </div>
       )}

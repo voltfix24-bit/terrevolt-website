@@ -1,3 +1,4 @@
+import { LoadingImage } from "@/components/LoadingImage";
 import { ArrowRight, Home, Phone, Gauge, ShieldCheck, GitBranch, FileBarChart, Building2, Server, Zap, Factory, Construction, Plug, Activity, ClipboardList, FileCheck, CheckCircle2, MessageCircle, Euro, MapPin, Clock, Camera, Ruler, Wrench } from "lucide-react";
 import { Header } from "@/components/terrevolt/Header";
 import { StickySubnav } from "@/components/terrevolt/StickySubnav";
@@ -513,7 +514,7 @@ const Aardingsoplossingen = () => {
                 </ul>
               </div>
               <div className="order-1 lg:order-2">
-                <img
+                <LoadingImage
                   src={aardpenFoto}
                   alt="Aardpen laten slaan bij een woning in Amsterdam door een monteur van TerreVolt"
                   width={1280}
@@ -531,7 +532,7 @@ const Aardingsoplossingen = () => {
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
               <div>
-                <img
+                <LoadingImage
                   src={meterkastFoto}
                   alt="Aardleiding aansluiten op de hoofdaardrail in een meterkast — aardpen slaan bij meterkast"
                   width={1280}
@@ -770,7 +771,7 @@ const Aardingsoplossingen = () => {
             </div>
 
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
-              <img
+              <LoadingImage
                 src={meetrapportFoto}
                 alt="Aardingsmeting met meetrapport door TerreVolt: meetinstrument en aardelektrode naast de woning"
                 width={1280}

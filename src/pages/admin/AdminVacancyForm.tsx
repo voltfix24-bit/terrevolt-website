@@ -1,6 +1,7 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { ArrowLeft, Loader2, Save } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { TablesInsert } from "@/integrations/supabase/types";
@@ -215,7 +216,7 @@ export default function AdminVacancyForm() {
   }
 
   if (loading) {
-    return <div className="flex justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-[#0d3b2e]" /></div>;
+    return <div className="flex justify-center py-20"><TerreVoltLoader size={48} /></div>;
   }
 
   return (
@@ -394,7 +395,7 @@ export default function AdminVacancyForm() {
             <Link to="/admin/vacatures">Annuleren</Link>
           </Button>
           <Button type="submit" disabled={saving} className="w-full sm:w-auto min-h-[44px] bg-[#9ed42e] text-[#0d3b2e] hover:bg-[#8bc41f]">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
+            {saving ? <TerreVoltLoader size={20} label="Opslaan" className="mr-2 shrink-0" /> : <Save className="w-4 h-4 mr-2" />}
             Opslaan
           </Button>
         </div>

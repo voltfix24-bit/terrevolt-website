@@ -1,8 +1,9 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Download, RefreshCcw } from "lucide-react";
+import { Download, RefreshCcw } from "lucide-react";
 import { downloadCsv } from "@/lib/csvExport";
 
 type EventRow = {
@@ -187,7 +188,7 @@ export default function AdminAnalytics() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-6 h-6 animate-spin text-[#0d3b2e]" />
+        <TerreVoltLoader size={48} />
       </div>
     );
   }

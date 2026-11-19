@@ -1,6 +1,6 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -82,7 +82,7 @@ export default function AdminLogin() {
             disabled={busy}
             className="w-full bg-[#9ed42e] text-[#0d3b2e] hover:bg-[#8bc41f]"
           >
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Inloggen"}
+            {busy ? <TerreVoltLoader size={20} label="Inloggen" /> : "Inloggen"}
           </Button>
         </form>
       </div>

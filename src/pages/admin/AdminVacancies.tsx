@@ -1,6 +1,7 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Loader2, ExternalLink, Search, X, Copy } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Search, X, Copy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -188,7 +189,7 @@ export default function AdminVacancies() {
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
         {loading ? (
-          <div className="p-12 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#0d3b2e]" /></div>
+          <div className="p-12 flex justify-center"><TerreVoltLoader size={48} /></div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-[#6c757d]">
             {rows.length === 0 ? "Nog geen vacatures." : "Geen vacatures gevonden met deze filters."}

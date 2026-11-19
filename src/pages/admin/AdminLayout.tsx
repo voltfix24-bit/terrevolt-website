@@ -1,6 +1,7 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { useEffect } from "react";
 import { Navigate, Outlet, Link, useLocation, useNavigate } from "react-router-dom";
-import { Loader2, LogOut, Briefcase, Inbox, LayoutDashboard, MessageSquare, BarChart3 } from "lucide-react";
+import { LogOut, Briefcase, Inbox, LayoutDashboard, MessageSquare, BarChart3 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdminRealtimeNotifications } from "@/hooks/useAdminRealtimeNotifications";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,8 +34,8 @@ export default function AdminLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#f8f9fa]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#0d3b2e]" />
+      <div className="min-h-screen flex items-center justify-center">
+        <TerreVoltLoader size={80} />
       </div>
     );
   }

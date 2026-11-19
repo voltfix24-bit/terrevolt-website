@@ -1,3 +1,4 @@
+import TerreVoltLoader from "@/components/TerreVoltLoader";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, BadgeEuro, CheckCircle2, Clock, FileSignature, MapPin,
@@ -105,8 +106,8 @@ const VacatureDetail = () => {
         <div className="min-h-screen bg-[#f8f9fa]">
           <Header />
           <main id="main-content" className="pt-20 sm:pt-24">
-            <div className="mx-auto max-w-3xl px-4 py-24 text-center text-[#0d3b2e]/70">
-              Vacature laden…
+            <div className="min-h-[60vh] flex items-center justify-center">
+              <TerreVoltLoader size={80} label="Vacature laden" />
             </div>
           </main>
         </div>
