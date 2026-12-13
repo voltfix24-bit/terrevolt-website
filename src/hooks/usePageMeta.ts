@@ -40,19 +40,19 @@ const META_OVERRIDES: Record<string, SeoMetaOverride> = {
       "Renovatie van MS/LS-stations, transformatorruimten, LS-rekken en aarding, gefaseerd uitgevoerd en aantoonbaar opgeleverd.",
   },
   "/diensten/schakelwerk": {
-    title: "Schakelwerk en veiligstellen | TerreVolt",
+    title: "Schakelwerk LS/MS en veiligstellen | TerreVolt",
     description:
-      "Schakelwerk, vrijschakelen, veiligstellen en in- en uitbedrijf nemen binnen LS/MS-projecten volgens duidelijke procedures.",
+      "Ondersteuning bij vrijschakelen, veiligstellen en inbedrijfname van LS/MS-installaties. Bespreek de werkzaamheden en planning met TerreVolt.",
   },
   "/aarding": {
-    title: "Aardpen laten slaan | Aarding meten | TerreVolt",
+    title: "Aardpen laten slaan en aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan of aarding meten? TerreVolt helpt bij meterkast, laadpaal, zonnepanelen, woning, VvE en bedrijf. Meetrapport mogelijk.",
+      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
   },
   "/aardpen-slaan-amsterdam": {
     title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan in Amsterdam? TerreVolt helpt met aarding meten, meetrapport, meterkast, laadpaal, zonnepanelen, VvE en bedrijf.",
+      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
   },
   "/diensten/meten-en-beproeven": {
     title: "Meten en beproeven | Aardingsmetingen | TerreVolt",
@@ -85,9 +85,9 @@ const META_OVERRIDES: Record<string, SeoMetaOverride> = {
       "Bekijk 6 vacatures in loondienst: elektromonteur LS/MS, aardingsmonteur, huisaansluitingen en werkverantwoordelijke. Salaris zichtbaar, opleidingen betaald.",
   },
   "/contact": {
-    title: "Contact | Project bespreken met TerreVolt",
+    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
     description:
-      "Neem contact op met TerreVolt voor LS/MS-infrastructuur, schakelwerk, stationsrenovatie, netmontage, aarding en metingen.",
+      "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
   },
   "/privacy": {
     title: "Privacyverklaring | TerreVolt",
@@ -95,14 +95,14 @@ const META_OVERRIDES: Record<string, SeoMetaOverride> = {
       "Privacyverklaring van TerreVolt over contactaanvragen, sollicitaties, uploads en gegevensverwerking via de website.",
   },
   "/kennis/middenspanning": {
-    title: "Middenspanning uitgelegd | TerreVolt",
+    title: "Middenspanning: aansluiting en uitleg | TerreVolt",
     description:
-      "Wat is middenspanning, wanneer heb je een MS-aansluiting nodig en wie mag eraan werken? Uitleg over MS-netten, stations, BEI BHS en NEN 3840.",
+      "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering.",
   },
   "/kennis/laagspanning-middenspanning-hoogspanning": {
-    title: "Laagspanning, middenspanning en hoogspanning | TerreVolt",
+    title: "Verschil laag-, midden- en hoogspanning | TerreVolt",
     description:
-      "Het verschil tussen laagspanning, middenspanning en hoogspanning uitgelegd voor aansluitingen, netten en elektrotechnische projecten.",
+      "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk.",
   },
 };
 

@@ -37,9 +37,15 @@ export function RouteTracker() {
         const entityId = el.getAttribute("data-entity-id") ?? undefined;
 
         if (explicit) {
+          const sourcePage = el.getAttribute("data-source-page") ?? undefined;
+          const service = el.getAttribute("data-service") ?? undefined;
+          const ctaLocation = el.getAttribute("data-cta-location") ?? undefined;
           trackCTA(explicit, {
             ...(entityType ? { entity_type: entityType } : {}),
             ...(entityId ? { entity_id: entityId } : {}),
+            ...(sourcePage ? { source_page: sourcePage } : {}),
+            ...(service ? { service } : {}),
+            ...(ctaLocation ? { cta_location: ctaLocation } : {}),
           });
           return;
         }

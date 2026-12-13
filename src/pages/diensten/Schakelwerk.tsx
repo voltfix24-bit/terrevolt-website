@@ -26,7 +26,11 @@ const inzet = [
 const badges = ["BEI BLS/BHS waar van toepassing", "Persoonsgebonden aanwijzingen", "VWI's en werkplannen", "LMRA", "VCA", "NEN 3140 / NEN 3840"];
 
 const Schakelwerk = () => {
-  usePageMeta("Schakelwerk & veiligstellen | TerreVolt BV", "TerreVolt ondersteunt bij schakelwerk, vrijschakelen, veiligstellen en in- en uitbedrijf nemen binnen LS/MS-projecten.", "/diensten/schakelwerk");
+  usePageMeta(
+    "Schakelwerk LS/MS en veiligstellen | TerreVolt",
+    "Ondersteuning bij vrijschakelen, veiligstellen en inbedrijfname van LS/MS-installaties. Bespreek de werkzaamheden en planning met TerreVolt.",
+    "/diensten/schakelwerk",
+  );
 
   return (
     <div className="min-h-screen bg-[#f8f9fa]">

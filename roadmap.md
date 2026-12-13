@@ -1,5 +1,7 @@
-# Amsterdam-aanvraagroute
+# SEO/contentverbeteringen december 2026
 
-- [x] Directe homepage-link naar de Amsterdam-aardingpagina toevoegen.
-- [x] Amsterdam automatisch en bewerkbaar invullen bij aanvragen vanaf die pagina.
-- [x] Eigen aardingsfoto en aanvraagroute op desktop en mobiel controleren.
+- [x] Middenspanning: aansluituitleg, checklist, dienstlinks, FAQ, CTA en meetbare metadata.
+- [x] Aarding/Amsterdam: ontdubbelen, potentiaalvereffening, meetrapportuitleg en lokale praktische inhoud.
+- [x] Spanningsniveaus: directe antwoorden, normatieve nuance, toepassingen en project-CTA.
+- [x] Exacte snippets in runtime en prerender uitlijnen; datums, canonicals en sitemap controleren.
+- [x] Gerichte unitchecks, productiebuild en mobiele browsercontroles uitvoeren zonder echte formulieren te versturen.

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { spanningsniveausFaqs as faqs } from "@/data/seoFaqs.mjs";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/terrevolt/Header";
 import { StickySubnav } from "@/components/terrevolt/StickySubnav";
@@ -21,75 +22,44 @@ type Row = {
 const rows: Row[] = [
   {
     niveau: "Laagspanning (LS)",
-    spanning: "Tot 1.000 V wisselspanning (1,5 kV gelijkspanning)",
+    spanning: "Tot en met 1.000 V wisselspanning of 1.500 V gelijkspanning",
     gebruik: "Woningen, winkels, kantoren, kleine bedrijven; 230/400 V",
     norm: "NEN 1010 (aanleg), NEN 3140 (bedrijfsvoering)",
     bevoegdheid: "BEI BLS binnen netbeheeromgevingen",
   },
   {
     niveau: "Middenspanning (MS)",
-    spanning: "1 kV tot circa 50 kV — in NL vooral 10 kV en 20 kV",
+    spanning: "Netbenaming boven LS; in Nederland vooral 10 kV en 20 kV",
     gebruik: "Wijkstations, bedrijventerreinen, industrie, datacenters, laadpleinen",
-    norm: "NEN 3840 (bedrijfsvoering hoogspanningsinstallaties)",
+    norm: "NEN 3840 (bedrijfsvoering boven de normatieve HS-grens)",
     bevoegdheid: "BEI BHS binnen netbeheeromgevingen",
   },
   {
     niveau: "Hoogspanning (HS)",
-    spanning: "Vanaf circa 50 kV, in NL 110, 150, 220 en 380 kV",
-    gebruik: "Landelijk en regionaal transport, koppelstations, windparken op zee",
+    spanning: "Normatief boven 1.000 V AC of 1.500 V DC; in nettaal vaak 110 kV en hoger",
+    gebruik: "Landelijk en regionaal transport, onderstations en koppelstations",
     norm: "NEN 3840, aanvullende netbeheerdervoorschriften",
-    bevoegdheid: "BEI BHS met specifieke HS-aanwijzing",
-  },
-];
-
-const faqs = [
-  {
-    q: "Wat is het verschil tussen laagspanning, middenspanning en hoogspanning?",
-    a: "Laagspanning is tot 1.000 volt wisselspanning en voedt woningen en kleine bedrijven. Middenspanning ligt tussen 1 kV en circa 50 kV (in Nederland vooral 10 kV en 20 kV) en distribueert energie naar wijken en grote afnemers. Hoogspanning begint rond 50 kV en dient voor transport over grote afstanden.",
-  },
-  {
-    q: "Vanaf hoeveel volt spreek je van hoogspanning?",
-    a: "In Nederland spreekt men in de praktijk vanaf circa 50 kV van hoogspanning: 110, 150, 220 en 380 kV. Formeel valt volgens NEN 3840 alles boven 1.000 V wisselspanning onder 'hoogspanning', waardoor middenspanning technisch gezien onder dezelfde norm valt.",
-  },
-  {
-    q: "Waarom wordt elektriciteit op hoge spanning getransporteerd?",
-    a: "Bij hogere spanning is bij gelijk vermogen de stroom lager, en de transportverliezen nemen kwadratisch af met de stroom. Hoge spanning betekent dus minder verlies en dunnere geleiders over lange afstanden.",
-  },
-  {
-    q: "Welke norm geldt voor welk spanningsniveau?",
-    a: "NEN 1010 geldt voor het aanleggen van laagspanningsinstallaties, NEN 3140 voor het veilig bedrijfsvoeren daarvan, en NEN 3840 voor bedrijfsvoering van installaties boven 1.000 V. In netbeheeromgevingen gelden aanvullend de BEI BLS (laagspanning) en BEI BHS (hoogspanning, inclusief middenspanning).",
-  },
-  {
-    q: "Wat is 10 kV en 20 kV precies?",
-    a: "Dat zijn de gangbare Nederlandse middenspanningsniveaus in het distributienet. Via ringnetten met RMU's worden wijkstations en grote afnemers gevoed; een transformator zet 10 of 20 kV om naar 400/230 V laagspanning.",
-  },
-  {
-    q: "Heb ik een andere aanwijzing nodig voor MS dan voor LS?",
-    a: "Ja. Een aanwijzing is werkzaamheden- en werkgeversgebonden. LS-werk valt onder BEI BLS, MS- en HS-werk onder BEI BHS. Uitbreiden van LS naar MS vraagt aanvullende opleiding, ervaring, instructie en een nieuwe geschiktheidsbeoordeling.",
-  },
-  {
-    q: "Wat betekent kV?",
-    a: "kV staat voor kilovolt: 1 kV is 1.000 volt. Een 10 kV-net werkt dus op 10.000 volt.",
+    bevoegdheid: "BEI BHS met een aanwijzing passend bij het werk",
   },
 ];
 
 const Spanningsniveaus = () => {
   usePageMeta({
-    title: "Laagspanning vs middenspanning vs hoogspanning | Uitleg TerreVolt",
+    title: "Verschil laag-, midden- en hoogspanning | TerreVolt",
     description:
-      "Het verschil tussen laagspanning, middenspanning en hoogspanning: volt-grenzen, toepassingen in Nederland, normen (NEN 1010, 3140, 3840) en benodigde BEI-aanwijzingen.",
+      "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk.",
     canonical: "/kennis/laagspanning-middenspanning-hoogspanning",
     ogType: "article",
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: "Laagspanning vs middenspanning vs hoogspanning",
+        headline: "Wat is het verschil tussen laagspanning, middenspanning en hoogspanning?",
         description:
-          "Vergelijking van spanningsniveaus in het Nederlandse elektriciteitsnet, inclusief normen en bevoegdheden.",
+          "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk.",
         inLanguage: "nl-NL",
         datePublished: "2026-08-24",
-        dateModified: "2026-08-24",
+        dateModified: "2026-12-13",
         mainEntityOfPage: `${SITE_URL}/kennis/laagspanning-middenspanning-hoogspanning`,
         author: { "@type": "Organization", name: "TerreVolt" },
         publisher: {
@@ -135,12 +105,12 @@ const Spanningsniveaus = () => {
               className="mt-4 font-semibold leading-tight text-white"
               style={{ fontSize: "clamp(1.8rem, 5.5vw, 3rem)" }}
             >
-              Laagspanning vs middenspanning vs hoogspanning
+              Wat is het verschil tussen laagspanning, middenspanning en hoogspanning?
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Laagspanning loopt tot 1.000 volt wisselspanning, middenspanning van 1 kV tot circa 50 kV (in Nederland
-              vooral 10 kV en 20 kV) en hoogspanning daarboven, tot 380 kV. Het verschil bepaalt welke installaties,
-              normen en bevoegdheden van toepassing zijn.
+              Het korte antwoord: laagspanning gaat normatief tot en met 1.000 V wisselspanning of 1.500 V
+              gelijkspanning. Hoogspanning ligt daarboven. Middenspanning is vooral een gangbare netbenaming voor
+              distributieniveaus zoals 10 kV en 20 kV, niet een afwijkende normatieve categorie.
             </p>
           </div>
         </section>
@@ -149,6 +119,8 @@ const Spanningsniveaus = () => {
           ariaLabel="Paginanavigatie Kennisbank"
           items={[
             { label: "Vergelijking", href: "#vergelijking" },
+            { label: "Directe antwoorden", href: "#directe-antwoorden" },
+            { label: "Toepassingen", href: "#toepassingen" },
             { label: "Waarom", href: "#waarom" },
             { label: "Bevoegdheden", href: "#bevoegdheden" },
             { label: "FAQ", href: "#faq" },
@@ -199,6 +171,90 @@ const Spanningsniveaus = () => {
                   </div>
                 ))}
               </div>
+              <div className="mt-6 rounded-2xl bg-[#f0f7e6] p-5 sm:p-6">
+                <h3 className="text-lg font-semibold text-[#0d3b2e]">Netbenaming is niet hetzelfde als de normatieve grens</h3>
+                <p className="mt-3 leading-relaxed text-[#0d3b2e]/85">
+                  In het dagelijkse nettaal wordt laagspanning gebruikt voor woningen en eindgebruikers, middenspanning
+                  voor regionale distributie en hoogspanning voor de grotere transportnetten. NEN hanteert voor
+                  hoogspanningsinstallaties daarnaast een normatieve grens van meer dan 1.000 V wisselspanning of meer
+                  dan 1.500 V gelijkspanning. Een middenspanningsinstallatie kan daarom normatief onder hoogspanning
+                  vallen. Circa 50 kV is geen universele harde scheiding tussen midden- en hoogspanning.
+                </p>
+                <a
+                  href="https://www.nen.nl/elektrotechniek/werkvoorschriften/hoogspanningsinstallaties"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex min-h-[44px] items-center font-medium text-[#0d3b2e] underline underline-offset-4"
+                >
+                  Lees de toelichting van NEN op hoogspanningsinstallaties
+                </a>
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section id="directe-antwoorden" className="scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+              <h2 className="text-2xl font-semibold text-[#0d3b2e] sm:text-3xl">Directe antwoorden over spanningsniveaus</h2>
+              <div className="mt-6 space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-[#0d3b2e]">Wat is laagspanning?</h3>
+                  <p className="mt-2 leading-relaxed text-[#0d3b2e]/85">
+                    Laagspanning is de categorie tot en met 1.000 V wisselspanning (AC) of 1.500 V gelijkspanning (DC).
+                    De bekende 230/400 V-installatie in een woning is wisselspanning en valt binnen laagspanning.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-[#0d3b2e]">Tot welke spanning spreken we over laagspanningsinstallaties?</h3>
+                  <p className="mt-2 leading-relaxed text-[#0d3b2e]/85">
+                    Tot en met 1.000 V AC of 1.500 V DC. Die grenzen horen bij elkaar maar gelden voor verschillende
+                    stroomsoorten; AC en DC zijn dus niet onderling uitwisselbaar in de vergelijking.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-[#0d3b2e]">Hoeveel volt is hoogspanning?</h3>
+                  <p className="mt-2 leading-relaxed text-[#0d3b2e]/85">
+                    Normatief is dat meer dan 1.000 V AC of meer dan 1.500 V DC. In de praktijk bedoelen mensen met een
+                    hoogspanningsnet vaak transportniveaus zoals 110 kV of 380 kV. Die netbenaming en de normatieve
+                    definitie bestaan naast elkaar.
+                  </p>
+                </div>
+                <p className="rounded-xl border border-gray-200 bg-white p-5 leading-relaxed text-[#0d3b2e]/85">
+                  <strong className="text-[#0d3b2e]">Wat betekent kV?</strong> Eén kilovolt (kV) is 1.000 volt. Een net van
+                  10 kV werkt dus op 10.000 volt. De afkorting zegt op zichzelf niet of het om AC of DC gaat.
+                </p>
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section id="toepassingen" className="scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+              <h2 className="text-2xl font-semibold text-[#0d3b2e] sm:text-3xl">Drie toepassingen als illustratie</h2>
+              <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
+                Deze algemene voorbeelden helpen de niveaus te plaatsen; het zijn geen beschrijvingen van uitgevoerde TerreVolt-projecten.
+              </p>
+              <div className="mt-6 grid gap-4 md:grid-cols-3">
+                <article className="rounded-2xl border border-gray-200 bg-white p-5">
+                  <h3 className="text-base font-semibold text-[#0d3b2e]">Woning: 230/400 V</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#0d3b2e]/80">
+                    Een woning gebruikt doorgaans laagspanning voor verlichting, stopcontacten en apparatuur. Bekijk wat <Link to="/diensten/huisaansluitingen" data-cta="Voorbeeld huisaansluitingen" data-source-page="/kennis/laagspanning-middenspanning-hoogspanning" data-service="huisaansluitingen" data-cta-location="toepassingen" className="font-medium underline underline-offset-4">huisaansluitingen</Link> inhouden.
+                  </p>
+                </article>
+                <article className="rounded-2xl border border-gray-200 bg-white p-5">
+                  <h3 className="text-base font-semibold text-[#0d3b2e]">Bedrijf of wijkstation: 10/20 kV</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#0d3b2e]/80">
+                    Middenspanning kan een bedrijf of station voeden, waarna een transformator laagspanning maakt. Lees over <Link to="/diensten/stationsrenovatie" data-cta="Voorbeeld stationsrenovatie" data-source-page="/kennis/laagspanning-middenspanning-hoogspanning" data-service="stationsrenovatie" data-cta-location="toepassingen" className="font-medium underline underline-offset-4">stationsrenovatie</Link> en <Link to="/diensten/ls-ms-netmontage" data-cta="Voorbeeld LS/MS-netmontage" data-source-page="/kennis/laagspanning-middenspanning-hoogspanning" data-service="ls-ms-netmontage" data-cta-location="toepassingen" className="font-medium underline underline-offset-4">LS/MS-netmontage</Link>.
+                  </p>
+                </article>
+                <article className="rounded-2xl border border-gray-200 bg-white p-5">
+                  <h3 className="text-base font-semibold text-[#0d3b2e]">Transportnet: hoge kV-niveaus</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#0d3b2e]/80">
+                    Transportnetten verplaatsen grote vermogens over langere afstanden op niveaus zoals 110 kV en hoger. De exacte inrichting en voorschriften verschillen per net en beheerder.
+                  </p>
+                </article>
+              </div>
+              <p className="mt-5 leading-relaxed text-[#0d3b2e]/85">
+                Wilt u weten hoe een middenspanningsaanvraag verloopt? Lees de uitgebreide uitleg over een <Link to="/kennis/middenspanning#aansluiting-aanvragen" data-cta="Middenspanningsaansluiting aanvragen" data-source-page="/kennis/laagspanning-middenspanning-hoogspanning" data-service="middenspanningsaansluiting" data-cta-location="toepassingen" className="font-medium underline underline-offset-4">middenspanningsaansluiting aanvragen</Link>.
+              </p>
             </section>
           </Reveal>
 
@@ -232,11 +288,10 @@ const Spanningsniveaus = () => {
             <section id="bevoegdheden" className="scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
               <h2 className="text-2xl font-semibold text-[#0d3b2e] sm:text-3xl">Normen en bevoegdheden per niveau</h2>
               <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
-                Voor het aanleggen van laagspanningsinstallaties geldt NEN 1010; voor veilige bedrijfsvoering NEN 3140.
-                Boven 1.000 volt geldt NEN 3840. Binnen netbeheeromgevingen werkt TerreVolt volgens de BEI BLS
-                (laagspanning) en BEI BHS (midden- en hoogspanning), met rollen als WV, AVP, VP, VOP en PL. Een aanwijzing
-                is altijd persoons-, werkgevers- en werkzaamhedengebonden en wordt pas verstrekt na opleiding, ervaring,
-                instructie en geschiktheidsbeoordeling.
+                Voor het aanleggen van laagspanningsinstallaties geldt NEN 1010; voor bedrijfsvoering NEN 3140.
+                Boven 1.000 V AC of 1.500 V DC geldt NEN 3840. Binnen netbeheeromgevingen werkt TerreVolt volgens de
+                BEI BLS (laagspanning) en BEI BHS (midden- en hoogspanning), met rollen als WV, AVP, VP, VOP en PL.
+                Welke aanwijzing nodig is, wordt per persoon, werkgever en opdracht vastgesteld.
               </p>
               <p className="mt-3 leading-relaxed text-[#0d3b2e]/85">
                 Achtergrond en onze certificeringen staan op{" "}
@@ -261,25 +316,26 @@ const Spanningsniveaus = () => {
 
           <Reveal>
             <section className="rounded-2xl bg-[#0d3b2e] p-6 sm:p-8">
-              <h2 className="text-xl font-semibold text-white sm:text-2xl">Werk aan LS én MS bij TerreVolt</h2>
+              <h2 className="text-xl font-semibold text-white sm:text-2xl">Een LS/MS-project bespreken?</h2>
               <p className="mt-3 max-w-2xl text-white/85">
-                We zoeken elektromonteurs voor laagspanning en middenspanning in Noord-Holland, Zuid-Holland, Gelderland en
-                Flevoland. Salaris direct zichtbaar, loondienst en betaalde vakopleidingen.
+                Beschrijf de locatie, installatie, werkzaamheden en planning. TerreVolt kan dan beoordelen welke montage,
+                stationsrenovatie, schakelwerkzaamheden, aarding of metingen bij uw projectvraag passen.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6">
                 <Link
-                  to="/werken-bij"
+                  to="/contact?type=LS%2FMS%20Netmontage&intent=project"
+                  data-cta="Bespreek uw LS/MS-project"
+                  data-source-page="/kennis/laagspanning-middenspanning-hoogspanning"
+                  data-service="ls-ms-project"
+                  data-cta-location="eind-cta"
                   className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-[#9ed42e] px-7 font-medium text-[#0d3b2e] transition-colors hover:bg-[#8cc022]"
                 >
-                  Bekijk vacatures elektromonteur
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  Bespreek uw LS/MS-project
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-lg border border-white/40 px-7 font-medium text-white transition-colors hover:bg-white/10"
-                >
-                  Projectvraag stellen
-                </Link>
+                <p className="mt-5 text-sm text-white/80">
+                  Werken aan LS/MS in loondienst? <Link to="/werken-bij" className="font-medium text-white underline underline-offset-4">Bekijk de vacatures voor elektromonteurs</Link>.
+                </p>
               </div>
             </section>
           </Reveal>
@@ -289,7 +345,7 @@ const Spanningsniveaus = () => {
               <h2 className="text-lg font-semibold text-[#0d3b2e]">Lees verder</h2>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {[
-                  { to: "/kennis/middenspanning", label: "Middenspanning: wat is het en wanneer heb je het nodig" },
+                  { to: "/kennis/middenspanning", label: "Middenspanning: uitleg en aansluiting aanvragen" },
                   { to: "/diensten/ls-ms-netmontage", label: "LS/MS-netmontage" },
                   { to: "/diensten/schakelwerk", label: "Schakelwerk LS/MS" },
                   { to: "/aarding", label: "Aarding aanleggen en meten" },

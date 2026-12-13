@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { aardingFaq } from "../src/data/seoFaqs.mjs";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST_DIR = path.join(ROOT_DIR, "dist");
@@ -27,19 +28,19 @@ const META_OVERRIDES = {
       "Renovatie van MS/LS-stations, transformatorruimten, LS-rekken en aarding, gefaseerd uitgevoerd en aantoonbaar opgeleverd.",
   },
   "/diensten/schakelwerk": {
-    title: "Schakelwerk en veiligstellen | TerreVolt",
+    title: "Schakelwerk LS/MS en veiligstellen | TerreVolt",
     description:
-      "Schakelwerk, vrijschakelen, veiligstellen en in- en uitbedrijf nemen binnen LS/MS-projecten volgens duidelijke procedures.",
+      "Ondersteuning bij vrijschakelen, veiligstellen en inbedrijfname van LS/MS-installaties. Bespreek de werkzaamheden en planning met TerreVolt.",
   },
   "/aarding": {
-    title: "Aardpen laten slaan | Aarding meten | TerreVolt",
+    title: "Aardpen laten slaan en aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan of aarding meten? TerreVolt helpt bij meterkast, laadpaal, zonnepanelen, woning, VvE en bedrijf. Meetrapport mogelijk.",
+      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
   },
   "/aardpen-slaan-amsterdam": {
     title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan in Amsterdam? TerreVolt helpt met aarding meten, meetrapport, meterkast, laadpaal, zonnepanelen, VvE en bedrijf.",
+      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
   },
   "/diensten/meten-en-beproeven": {
     title: "Meten en beproeven | Aardingsmetingen | TerreVolt",
@@ -72,9 +73,9 @@ const META_OVERRIDES = {
       "Bekijk vacatures voor elektrotechniek, laagspanning, middenspanning, aarding, huisaansluitingen en werkverantwoordelijkheid bij TerreVolt.",
   },
   "/contact": {
-    title: "Contact | Project bespreken met TerreVolt",
+    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
     description:
-      "Neem contact op met TerreVolt voor LS/MS-infrastructuur, schakelwerk, stationsrenovatie, netmontage, aarding en metingen.",
+      "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
   },
   "/privacy": {
     title: "Privacyverklaring | TerreVolt",
@@ -82,23 +83,24 @@ const META_OVERRIDES = {
       "Privacyverklaring van TerreVolt over contactaanvragen, sollicitaties, uploads en gegevensverwerking via de website.",
   },
   "/kennis/middenspanning": {
-    title: "Middenspanning uitgelegd | TerreVolt",
+    title: "Middenspanning: aansluiting en uitleg | TerreVolt",
     description:
-      "Wat is middenspanning, wanneer heb je een MS-aansluiting nodig en wie mag eraan werken? Uitleg over MS-netten, stations, BEI BHS en NEN 3840.",
+      "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering.",
   },
   "/kennis/laagspanning-middenspanning-hoogspanning": {
-    title: "Laagspanning, middenspanning en hoogspanning | TerreVolt",
+    title: "Verschil laag-, midden- en hoogspanning | TerreVolt",
     description:
-      "Het verschil tussen laagspanning, middenspanning en hoogspanning uitgelegd voor aansluitingen, netten en elektrotechnische projecten.",
+      "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk.",
   },
 };
 
+const aardingCvAnswer = aardingFaq.find((item) => item.q === "Kan slechte aarding een cv-ketel storing veroorzaken?");
 const AARDING_CV_FAQ = {
   "@type": "Question",
-  name: "Kan slechte aarding een cv-ketel storing veroorzaken?",
+  name: aardingCvAnswer.q,
   acceptedAnswer: {
     "@type": "Answer",
-    text: "Ja, dat kan. Sommige cv-ketels controleren de vlam via een ionisatiesignaal. Als de ketel, het stopcontact of de meterkast niet goed geaard is, kan dat signaal verstoord raken. TerreVolt repareert geen cv-ketel, maar kan wel de aarding meten en waar nodig verbeteren.",
+    text: aardingCvAnswer.a,
   },
 };
 

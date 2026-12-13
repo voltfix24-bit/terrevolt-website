@@ -1,4 +1,5 @@
 import { LoadingImage } from "@/components/LoadingImage";
+import { amsterdamFaq as faq } from "@/data/seoFaqs.mjs";
 import { ArrowRight, Building2, Camera, CheckCircle2, ClipboardList, Clock, Euro, Factory, FileCheck, Gauge, Home, MapPin, MessageCircle, Phone, Plug, ShieldCheck, Wrench, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/terrevolt/Footer";
@@ -13,7 +14,6 @@ import aardpenFoto from "@/assets/aardpen-slaan-amsterdam-hero.jpg.asset.json";
 import meetrapportFoto from "@/assets/meetrapport-aardingsmeting.jpg.asset.json";
 import meterkastFoto from "@/assets/aarding-meterkast.jpg";
 
-const CITY = "Amsterdam";
 const PAGE_PATH = "/aardpen-slaan-amsterdam";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const CONTACT_URL = "/contact?type=aarding&plaats=amsterdam";
@@ -70,25 +70,6 @@ const situaties = [
   },
 ];
 
-const wijken = [
-  "Centrum",
-  "Noord",
-  "West",
-  "Nieuw-West",
-  "Zuid",
-  "Oost",
-  "Zuidoost",
-  "De Pijp",
-  "Jordaan",
-  "Oud-West",
-  "Zuidas",
-  "IJburg",
-  "Buitenveldert",
-  "Osdorp",
-  "Slotervaart",
-  "Watergraafsmeer",
-];
-
 const randgemeenten = ["Amstelveen", "Diemen", "Zaandam", "Weesp", "Haarlem", "Hoofddorp", "Almere"];
 
 const prijsFactoren = [
@@ -141,38 +122,11 @@ const doelgroepen = [
   },
 ];
 
-const faq = [
-  {
-    q: "Wat kost een aardpen laten slaan in Amsterdam?",
-    a: "De prijs hangt af van bodem, diepte, bereikbaarheid, aansluiting op de meterkast en of u een meetrapport nodig heeft. Stuur postcode en foto's mee; dan ontvangt u vooraf een duidelijke prijsindicatie.",
-  },
-  {
-    q: "Hoe snel kan TerreVolt in Amsterdam langskomen?",
-    a: "Na uw aanvraag reageren wij meestal binnen 1 werkdag met een inschatting en planning. Spoed of een opleverdatum? Zet dat direct in de aanvraag, dan kijken we wat haalbaar is.",
-  },
-  {
-    q: "Krijg ik een meetrapport na het slaan van de aardpen?",
-    a: "Ja, als u dat nodig heeft. Het meetrapport bevat de gemeten aardverspreidingsweerstand, datum, locatie en meetmethode. Dat is handig voor installateur, keuring, VvE, netbeheerder of opleverdossier.",
-  },
-  {
-    q: "Is aarding via de waterleiding nog betrouwbaar?",
-    a: "Daar kunt u niet meer zomaar op vertrouwen. Zodra een deel van de waterleiding is vervangen door kunststof, kan de aardverbinding onderbroken zijn. Een gemeten aardelektrode is dan de veilige oplossing.",
-  },
-  {
-    q: "Slaan jullie ook aardpennen voor bedrijven in Amsterdam?",
-    a: "Ja. TerreVolt werkt voor particulieren, installateurs, aannemers, VvE's en bedrijven. Ook technische ruimten, werkplaatsen en grotere installaties kunnen gemeten worden opgeleverd.",
-  },
-  {
-    q: "Werken jullie alleen in Amsterdam?",
-    a: `Nee. Deze pagina is gericht op ${CITY}, maar TerreVolt werkt ook in ${randgemeenten.join(", ")} en door heel Nederland.`,
-  },
-];
-
 const AardpenSlaanAmsterdam = () => {
   usePageMeta({
-    title: "Aardpen slaan Amsterdam | Aarding meten met meetrapport | TerreVolt",
+    title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan in Amsterdam of aarding laten meten? TerreVolt helpt particulieren, installateurs en bedrijven met aardpen, meetrapport, laadpaal, zonnepanelen en meterkast.",
+      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
     canonical: PAGE_PATH,
     jsonLd: [
       {
@@ -262,9 +216,12 @@ const AardpenSlaanAmsterdam = () => {
                   <Link
                     to={CONTACT_URL}
                     data-cta="Prijsindicatie aanvragen Amsterdam hero"
+                    data-source-page="/aardpen-slaan-amsterdam"
+                    data-service="aarding-amsterdam"
+                    data-cta-location="hero"
                     className="group bg-[#9ed42e] text-[#0d3b2e] px-6 sm:px-8 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-all duration-300 flex items-center justify-center gap-2"
                   >
-                    <span>Prijsindicatie aanvragen</span>
+                    <span>Prijsindicatie Amsterdam aanvragen</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </Link>
                   <a
@@ -296,7 +253,7 @@ const AardpenSlaanAmsterdam = () => {
               <div className="relative">
                 <LoadingImage
                   src={aardpenFoto.url}
-                  alt="TerreVolt-monteur slaat een aardpen in een sleuf in Amsterdam"
+                  alt="TerreVolt-monteur slaat een aardpen in een sleuf"
                   width={1200}
                   height={900}
                   loading="eager"
@@ -400,19 +357,24 @@ const AardpenSlaanAmsterdam = () => {
                   Extra aandacht voor Amsterdamse woningen en panden
                 </h2>
                 <p className="text-[#6c757d] leading-relaxed mb-5">
-                  In Amsterdam spelen vaak praktische zaken mee: oudere installaties, beperkte ruimte rond de meterkast,
-                  appartementen, VvE-afstemming, smalle toegang of een aardleiding die netjes naar de hoofdaardrail moet.
+                  In Amsterdam spelen vaak praktische zaken mee: oudere installaties, appartementen, VvE-afstemming,
+                  gedeelde voorzieningen en beperkte toegang. Ook de kruipruimte, gevel, stoep en de leidingroute naar
+                  de hoofdaardrail bepalen welke aanpak mogelijk is.
                 </p>
                 <p className="text-[#6c757d] leading-relaxed mb-6">
-                  Daarom vragen we graag om postcode en foto's. Daarmee kunnen we vooraf beter inschatten of er binnen,
-                  via kruipruimte, tuin, gevel of technische ruimte gewerkt moet worden.
+                  Daarom vragen we om postcode en foto's van de meterkast, de gewenste route en de mogelijke
+                  plaatsingslocatie. Vermeld ook wie toegang kan verlenen en welke afspraken over parkeren of gedeelde
+                  ruimten nodig zijn. Dan kunnen we de voorbereiding gerichter bespreken.
                 </p>
                 <Link
                   to={CONTACT_URL}
                   data-cta="Amsterdam situatie laten beoordelen"
+                  data-source-page="/aardpen-slaan-amsterdam"
+                  data-service="aarding-amsterdam"
+                  data-cta-location="amsterdam-praktijk"
                   className="inline-flex items-center justify-center gap-2 bg-[#9ed42e] text-[#0d3b2e] px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors"
                 >
-                  Situatie laten beoordelen
+                  Amsterdamse situatie laten beoordelen
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
                 </Link>
               </div>
@@ -455,9 +417,12 @@ const AardpenSlaanAmsterdam = () => {
                 <Link
                   to={CONTACT_URL}
                   data-cta="Prijsindicatie Amsterdam kostenblok"
+                  data-source-page="/aardpen-slaan-amsterdam"
+                  data-service="aarding-amsterdam"
+                  data-cta-location="kosten"
                   className="bg-[#9ed42e] text-[#0d3b2e] px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors flex items-center justify-center"
                 >
-                  Prijsindicatie aanvragen
+                  Vraag aarding in Amsterdam aan
                 </Link>
                 {waLink && (
                   <a
@@ -509,8 +474,9 @@ const AardpenSlaanAmsterdam = () => {
                   Aarding meten in Amsterdam met rapportage
                 </h2>
                 <p className="text-white/80 leading-relaxed mb-6">
-                  Een aardpen is pas waardevol als de weerstand ook is gemeten. TerreVolt kan de meetwaarden vastleggen
-                  voor uw installateur, keuring, VvE, netbeheerder of opleverdossier.
+                  TerreVolt kiest de meetwerkwijze op basis van de installatie en omstandigheden. In een meetrapport
+                  kunnen we meetcondities, meetapparaat, methode, meetpunten, waarden en het toepasselijke
+                  beoordelingscriterium vastleggen, met vervolgstappen als verbetering nodig is.
                 </p>
                 <ul className="space-y-3 mb-7">
                   {[
@@ -527,20 +493,26 @@ const AardpenSlaanAmsterdam = () => {
                 <Link
                   to={CONTACT_URL}
                   data-cta="Meetrapport Amsterdam aanvragen"
+                  data-source-page="/aardpen-slaan-amsterdam"
+                  data-service="aardingsmeting"
+                  data-cta-location="meetrapport"
                   className="inline-flex items-center justify-center gap-2 bg-[#9ed42e] text-[#0d3b2e] px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors"
                 >
                   Meetrapport aanvragen
                   <ArrowRight className="w-5 h-5" aria-hidden="true" />
                 </Link>
               </div>
-              <LoadingImage
-                src={meetrapportFoto.url}
-                alt="Digitale aardmeter meet 1,97 ohm tijdens aardingsmeting in Amsterdam"
-                width={1440}
-                height={1080}
-                loading="lazy"
-                className="w-full h-auto rounded-2xl border border-white/15 object-cover"
-              />
+              <div>
+                <LoadingImage
+                  src={meetrapportFoto.url}
+                  alt="Digitale aardmeter met aangesloten meetsnoeren in een koffer"
+                  width={1440}
+                  height={1080}
+                  loading="lazy"
+                  className="w-full h-auto rounded-2xl border border-white/15 object-cover"
+                />
+                <p className="mt-3 text-sm text-white/70">Eigen foto van meetapparatuur; dit is geen meetrapport of keuringsuitslag.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -581,40 +553,30 @@ const AardpenSlaanAmsterdam = () => {
 
         <section id="werkgebied" className="py-16 md:py-24 bg-[#f8f9fa] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
-            <div className="max-w-4xl mx-auto text-center mb-10">
+            <div className="max-w-4xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 bg-[#0d3b2e] text-[#9ed42e] px-4 py-2 rounded-full text-sm mb-5 tracking-wider uppercase">
                 <MapPin className="w-4 h-4" aria-hidden="true" />
                 Werkgebied
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#0d3b2e] mb-4 hyphens-nl" lang="nl">
+              <h2 className="text-3xl sm:text-4xl text-[#0d3b2e] mb-4 hyphens-nl" lang="nl">
                 Aardpen slaan in Amsterdam en omgeving
               </h2>
               <p className="text-lg text-[#6c757d] leading-relaxed">
-                Actief in de stad en omliggende plaatsen. Staat uw wijk er niet tussen? Stuur alsnog uw postcode mee.
+                Binnen Amsterdam beoordelen we de locatie op toegang, leidingroute, gedeelde voorzieningen en planning.
+                Ook aanvragen in omliggende plaatsen zijn mogelijk. Uw wijk of plaats hoeft niet apart op deze pagina te
+                staan: stuur uw postcode en foto's mee, dan bespreken we de mogelijkheden voor uw adres.
               </p>
-            </div>
-
-            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white border border-gray-200 rounded-xl p-6">
-                <h3 className="text-xl text-[#0d3b2e] mb-4">Amsterdamse wijken</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {wijken.map((wijk) => (
-                    <li key={wijk} className="bg-[#f8f9fa] border border-gray-200 rounded-full px-4 py-2 text-[15px] text-[#0d3b2e]">
-                      {wijk}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-xl p-6">
-                <h3 className="text-xl text-[#0d3b2e] mb-4">Rondom Amsterdam</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {randgemeenten.map((plaats) => (
-                    <li key={plaats} className="bg-[#f8f9fa] border border-gray-200 rounded-full px-4 py-2 text-[15px] text-[#0d3b2e]">
-                      {plaats}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <Link
+                to={CONTACT_URL}
+                data-cta="Aarding aanvragen op uw Amsterdamse locatie"
+                data-source-page="/aardpen-slaan-amsterdam"
+                data-service="aarding-amsterdam"
+                data-cta-location="werkgebied"
+                className="mt-7 inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-[#0d3b2e] px-7 font-medium text-white transition-colors hover:bg-[#1a4a36]"
+              >
+                Bespreek uw locatie in Amsterdam
+                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
@@ -665,9 +627,12 @@ const AardpenSlaanAmsterdam = () => {
                 <Link
                   to={CONTACT_URL}
                   data-cta="Prijsindicatie Amsterdam eind CTA"
+                  data-source-page="/aardpen-slaan-amsterdam"
+                  data-service="aarding-amsterdam"
+                  data-cta-location="eind-cta"
                   className="bg-[#9ed42e] text-[#0d3b2e] px-8 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors flex items-center justify-center"
                 >
-                  Prijsindicatie aanvragen
+                  Vraag aarding in Amsterdam aan
                 </Link>
                 <a
                   href={telHref}
@@ -726,6 +691,9 @@ const AardpenSlaanAmsterdam = () => {
           <Link
             to={CONTACT_URL}
             data-cta="Prijsindicatie Amsterdam sticky mobiel"
+            data-source-page="/aardpen-slaan-amsterdam"
+            data-service="aarding-amsterdam"
+            data-cta-location="sticky-mobiel"
             className="flex items-center justify-center min-h-[52px] rounded-lg bg-[#9ed42e] text-[#0d3b2e] text-xs text-center px-2"
           >
             Prijsindicatie

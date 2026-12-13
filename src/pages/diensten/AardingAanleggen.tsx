@@ -1,4 +1,5 @@
 import { LoadingImage } from "@/components/LoadingImage";
+import { aardingFaq as faq } from "@/data/seoFaqs.mjs";
 import { ArrowRight, Building2, Camera, CheckCircle2, Clock, Euro, Factory, FileCheck, Gauge, Home, MapPin, MessageCircle, Phone, Plug, ShieldCheck, Wrench, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Footer } from "@/components/terrevolt/Footer";
@@ -10,7 +11,6 @@ import { company, SITE_URL, telHref } from "@/config/company";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { whatsappLink } from "@/lib/whatsapp";
 import aardpenEigenFoto from "@/assets/aardpen-slaan-terrevolt.jpg.asset.json";
-import aardpenFoto from "@/assets/aardpen-slaan-sleuf-terrevolt.jpg.asset.json";
 import meetrapportFoto from "@/assets/meetrapport-aardingsmeting.jpg.asset.json";
 import meterkastFoto from "@/assets/aarding-meterkast.jpg";
 
@@ -27,7 +27,7 @@ const proofPoints = [
   { icon: Clock, text: "Reactie meestal binnen 1 werkdag" },
   { icon: Camera, text: "Foto meterkast meesturen voor snellere prijsindicatie" },
   { icon: FileCheck, text: "Meetrapport mogelijk voor installateur, keuring of dossier" },
-  { icon: MapPin, text: "Landelijke planning, gestart met sterke stadspagina's" },
+  { icon: MapPin, text: "Aanvragen in Nederland, met aparte informatie voor Amsterdam" },
 ];
 
 const heroBullets = [
@@ -84,48 +84,11 @@ const prijsFactoren = [
   "Planning, toegang en eventuele parkeersituatie",
 ];
 
-const lokalePaginas = [
-  {
-    plaats: "Amsterdam",
-    path: "/aardpen-slaan-amsterdam",
-    text: "Aparte landingspagina voor aardpen slaan, aarding meten, oude woningen, laadpalen, zonnepanelen, VvE's en bedrijven in Amsterdam.",
-  },
-];
-
-const komendeSteden = ["Rotterdam", "Den Haag", "Utrecht", "Haarlem", "Almere", "Amstelveen", "Zaandam", "Diemen"];
-
-const faq = [
-  {
-    q: "Wat kost een aardpen laten slaan?",
-    a: "De prijs hangt af van bodem, diepte, bereikbaarheid, aansluiting op de meterkast en of u een meetrapport nodig heeft. Stuur postcode en foto's mee; dan ontvangt u vooraf een duidelijke prijsindicatie.",
-  },
-  {
-    q: "Wanneer heb ik een aardpen nodig?",
-    a: "Een aardpen is vaak nodig bij een oude woning zonder betrouwbare aarding, een nieuwe meterkast, een laadpaal, zonnepanelen, afkeuring, cv-ketelstoringen door mogelijk slechte aarding of wanneer aarding via de waterleiding niet meer betrouwbaar is.",
-  },
-  {
-    q: "Kan slechte aarding een cv-ketel storing veroorzaken?",
-    a: "Ja, dat kan. Sommige cv-ketels controleren de vlam via een ionisatiesignaal. Als de ketel, het stopcontact of de meterkast niet goed geaard is, kan dat signaal verstoord raken. TerreVolt repareert geen cv-ketel, maar kan wel de aarding meten en waar nodig verbeteren.",
-  },
-  {
-    q: "Krijg ik een meetrapport?",
-    a: "Ja, als u dat wenst. Het meetrapport bevat de gemeten aardverspreidingsweerstand, datum, locatie en meetmethode en is bruikbaar voor installateur, keuring of opleverdossier.",
-  },
-  {
-    q: "Kan aarding via de waterleiding nog?",
-    a: "Daar kunt u niet meer zomaar op vertrouwen. Wanneer een deel van de waterleiding is vervangen door kunststof, kan de aardverbinding onderbroken zijn. Een gemeten aardelektrode is dan de veilige oplossing.",
-  },
-  {
-    q: "Werkt TerreVolt voor particulieren en bedrijven?",
-    a: "Ja. TerreVolt werkt voor particuliere woningeigenaren, VvE's, installateurs, aannemers en bedrijven.",
-  },
-];
-
 const AardingAanleggen = () => {
   usePageMeta({
-    title: "Aardpen laten slaan | Aarding meten met meetrapport | TerreVolt",
+    title: "Aardpen laten slaan en aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan of aarding laten meten? TerreVolt plaatst en controleert aarding voor woningen, laadpalen, zonnepanelen, meterkasten en bedrijven. Meetrapport mogelijk.",
+      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
     canonical: PAGE_PATH,
     jsonLd: [
       {
@@ -208,6 +171,9 @@ const AardingAanleggen = () => {
                   <Link
                     to={CONTACT_URL}
                     data-cta="Prijsindicatie aanvragen aarding hero"
+                    data-source-page="/aarding"
+                    data-service="aarding"
+                    data-cta-location="hero"
                     className="group bg-[#9ed42e] text-[#0d3b2e] px-6 sm:px-8 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-all duration-300 flex items-center justify-center gap-2"
                   >
                     <span>Prijsindicatie aanvragen</span>
@@ -233,19 +199,6 @@ const AardingAanleggen = () => {
                     </a>
                   )}
                 </div>
-                <p className="mt-4 text-[15px] text-white/80 flex items-start gap-2 max-w-3xl">
-                  <MapPin className="w-4 h-4 mt-0.5 text-[#9ed42e] flex-shrink-0" aria-hidden="true" />
-                  <span>
-                    Woont u in{" "}
-                    <Link
-                      to="/aardpen-slaan-amsterdam"
-                      className="underline decoration-[#9ed42e] underline-offset-4 hover:text-white"
-                    >
-                      Amsterdam
-                    </Link>
-                    ? Bekijk onze gespecialiseerde pagina voor aardpen slaan en aarding meten in Amsterdam.
-                  </span>
-                </p>
               </div>
 
               <div className="relative">
@@ -273,10 +226,10 @@ const AardingAanleggen = () => {
         <StickySubnav
           ariaLabel="Paginanavigatie Aarding aanleggen"
           items={[
-            { label: "Amsterdam", href: "#amsterdam" },
             { label: "Situaties", href: "#situaties" },
+            { label: "Potentiaalvereffening", href: "#potentiaalvereffening" },
             { label: "Kosten", href: "#kosten" },
-            { label: "Meetrapport", href: "#meetrapport" },
+            { label: "Aarding meten", href: "#aarding-meten" },
             { label: "Werkgebied", href: "#werkgebied" },
             { label: "FAQ", href: "#veelgestelde-vragen" },
             { label: "Contact", href: "#contact" },
@@ -299,58 +252,6 @@ const AardingAanleggen = () => {
                 );
               })}
             </ul>
-          </div>
-        </section>
-
-        <section id="amsterdam" className="py-16 md:py-24 bg-[#f0f7e6] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
-          <div className="container mx-auto px-5 sm:px-6 lg:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-              <div className="order-2 lg:order-1">
-                <div className="inline-flex items-center gap-2 bg-[#0d3b2e] text-[#9ed42e] px-4 py-2 rounded-full text-sm mb-5 tracking-wider uppercase">
-                  <MapPin className="w-4 h-4" aria-hidden="true" />
-                  Amsterdam
-                </div>
-                <h2 className="text-3xl sm:text-4xl text-[#0d3b2e] mb-5 hyphens-nl" lang="nl">
-                  Aardpen slaan en aarding meten in Amsterdam
-                </h2>
-                <p className="text-[#6c757d] leading-relaxed mb-5">
-                  Amsterdam is de eerste stad waar we een volledige landingspagina hebben ingericht voor aardpen slaan,
-                  aardingsmeting en meetrapportage. Denk aan oude woningen, nieuwe meterkasten, laadpalen,
-                  zonnepanelen, VvE's en bedrijfspanden.
-                </p>
-                <ul className="space-y-2 mb-7">
-                  {[
-                    "Scherpe prijsindicatie op basis van postcode en foto's",
-                    "Ook voor appartementen, winkels, VvE's en technische ruimten",
-                    "Meetrapport voor installateur, keuring of opleverdossier",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[15px] text-[#495057] leading-relaxed">
-                      <CheckCircle2 className="w-5 h-5 text-[#9ed42e] flex-shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/aardpen-slaan-amsterdam"
-                  data-cta="Aardpen slaan Amsterdam teaser"
-                  className="group inline-flex items-center gap-2 bg-[#0d3b2e] text-white px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#1a4a36] transition-colors"
-                >
-                  Bekijk Amsterdam-pagina
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="order-1 lg:order-2">
-                <LoadingImage
-                  src={aardpenFoto.url}
-                  alt="TerreVolt-monteur slaat een aardpen in een sleuf"
-                  width={1200}
-                  height={1600}
-                  loading="lazy"
-                  style={{ objectPosition: "center 35%" }}
-                  className="w-full aspect-[4/3] rounded-2xl border border-[#9ed42e]/30 object-cover shadow-xl"
-                />
-              </div>
-            </div>
           </div>
         </section>
 
@@ -418,6 +319,64 @@ const AardingAanleggen = () => {
           </div>
         </section>
 
+        <section id="potentiaalvereffening" className="py-16 md:py-24 bg-[#f0f7e6] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+          <div className="container mx-auto px-5 sm:px-6 lg:px-12">
+            <div className="max-w-5xl mx-auto">
+              <h2 className="text-3xl sm:text-4xl text-[#0d3b2e] mb-5 hyphens-nl" lang="nl">
+                Potentiaalvereffening en de hoofdaardrail
+              </h2>
+              <div className="grid gap-8 lg:grid-cols-2">
+                <div>
+                  <h3 className="text-xl text-[#0d3b2e] mb-3">Doel en verschil met een aardelektrode</h3>
+                  <p className="text-[#495057] leading-relaxed">
+                    Potentiaalvereffening verbindt gelijktijdig aanraakbare, geleidende delen om gevaarlijke
+                    spanningsverschillen tussen die delen te beperken. Een aardelektrode maakt daarentegen verbinding
+                    met de aarde. Beide kunnen onderdeel van de aardingsvoorziening zijn, maar hebben een eigen functie.
+                  </p>
+                  <p className="mt-4 text-[#495057] leading-relaxed">
+                    De hoofdaardrail is het centrale verbindingspunt voor onder meer de aardleiding en
+                    potentiaalvereffeningsleidingen. De aanwezigheid van een rail alleen zegt nog niets over de kwaliteit
+                    van de verbindingen of de aardverspreidingsweerstand.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#9ed42e]/40 bg-white p-6">
+                  <h3 className="text-xl text-[#0d3b2e] mb-3">Wanneer laten beoordelen?</h3>
+                  <ul className="space-y-3">
+                    {[
+                      "Bij een nieuwe of gewijzigde meterkast, laadpaal of PV-installatie",
+                      "Bij renovatie van een woning, appartement, VvE-pand of bedrijfspand",
+                      "Bij technische ruimten, stations of meerdere geleidende installatiedelen",
+                      "Wanneer onduidelijk is hoe aardelektrode, hoofdaardrail en vereffening zijn verbonden",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-[15px] text-[#495057] leading-relaxed">
+                        <CheckCircle2 className="w-5 h-5 text-[#9ed42e] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-7 text-[#495057] leading-relaxed">
+                Waar dit bij de opdracht hoort, leggen we de relevante verbindingen en metingen meetbaar vast. Dat kan
+                een controle van verbindingen en een afzonderlijke aardingsmeting omvatten, afhankelijk van de installatie.
+                TerreVolt is gevestigd in {company.address.city} en beoordeelt aanvragen in {company.address.city} en
+                andere werkgebieden op locatie en planning.
+              </p>
+              <Link
+                to={CONTACT_URL}
+                data-cta="Potentiaalvereffening laten beoordelen"
+                data-source-page="/aarding"
+                data-service="potentiaalvereffening"
+                data-cta-location="potentiaalvereffening"
+                className="mt-6 inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-[#0d3b2e] px-7 font-medium text-white transition-colors hover:bg-[#1a4a36]"
+              >
+                Bespreek potentiaalvereffening voor uw locatie
+                <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="kosten" className="py-16 md:py-24 bg-[#f8f9fa] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
@@ -454,35 +413,77 @@ const AardingAanleggen = () => {
           </div>
         </section>
 
-        <section id="meetrapport" className="py-16 md:py-24 bg-[#0d3b2e] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+        <section id="aarding-meten" className="py-16 md:py-24 bg-[#0d3b2e] scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
-              <LoadingImage
-                src={meetrapportFoto.url}
-                alt="Digitale aardmeter meet 1,97 ohm tijdens aardingsmeting door TerreVolt"
-                width={1440}
-                height={1080}
-                loading="lazy"
-                className="w-full h-auto rounded-2xl border border-white/15 object-cover"
-              />
-              <div>
-                <div className="inline-flex items-center gap-2 bg-[#9ed42e] text-[#0d3b2e] px-4 py-2 rounded-full text-sm mb-5 tracking-wider uppercase">
-                  Meetrapport
+            <div className="max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+                <div>
+                  <div className="inline-flex items-center gap-2 bg-[#9ed42e] text-[#0d3b2e] px-4 py-2 rounded-full text-sm mb-5 tracking-wider uppercase">
+                    Aardingsmeting
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl text-white mb-5 hyphens-nl" lang="nl">
+                    Aarding laten meten: werkwijze, meetrapport en vervolgstappen
+                  </h2>
+                  <p className="text-white/80 leading-relaxed mb-5">
+                    Een professionele beoordeling begint bij de installatie en de situatie op locatie. De gekozen
+                    meetmethode hangt onder meer af van het aardingsstelsel, de bereikbaarheid en de omstandigheden
+                    tijdens de meting. Geen enkele methode is in iedere situatie vanzelfsprekend voldoende.
+                  </p>
+                  <p className="text-white/80 leading-relaxed">
+                    We leggen vast welke meetcondities en meetpunten gelden, welk meetapparaat en welke methode zijn
+                    gebruikt en welke meetwaarde daaruit volgt. Het toepasselijke beoordelingscriterium hoort daarbij:
+                    er geldt geen universele 2-ohm-eis voor iedere installatie.
+                  </p>
                 </div>
-                <h2 className="text-3xl sm:text-4xl text-white mb-5 hyphens-nl" lang="nl">
-                  Aarding meten met duidelijke rapportage
-                </h2>
-                <p className="text-white/80 leading-relaxed mb-6">
-                  Een aardpen moet meetbaar werken. Daarom kunnen wij de aardverspreidingsweerstand meten en vastleggen
-                  voor installateur, keuring, netbeheerder, VvE of opleverdossier.
+                <div>
+                  <LoadingImage
+                    src={meetrapportFoto.url}
+                    alt="Digitale aardmeter met aangesloten meetsnoeren in een koffer"
+                    width={1440}
+                    height={1080}
+                    loading="lazy"
+                    className="w-full h-auto rounded-2xl border border-white/15 object-cover"
+                  />
+                  <p className="mt-3 text-sm text-white/70">Eigen foto van meetapparatuur; dit is geen meetrapport of keuringsuitslag.</p>
+                </div>
+              </div>
+
+              <div id="meetrapport" className="mt-10 rounded-2xl bg-white p-6 sm:p-8 scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+                <h3 className="text-2xl text-[#0d3b2e]">Wat staat in een meetrapport?</h3>
+                <p className="mt-3 text-[#6c757d] leading-relaxed">
+                  Dit is een beschrijving van mogelijke rapportonderdelen, geen voorbeeldrapport of verslag van een
+                  uitgevoerd project. De definitieve inhoud sluit aan op de installatie en de overeengekomen opdracht.
+                </p>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {[
+                    "Locatie, datum en relevante meetomstandigheden",
+                    "Gebruikt meetapparaat en gekozen meetmethode",
+                    "Beschrijving van de onderzochte meetpunten",
+                    "Meetwaarden met een duidelijke eenheid",
+                    "Toegepast beoordelingscriterium en toelichting",
+                    "Vervolgstappen wanneer verbetering of extra beoordeling nodig is",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-[15px] text-[#495057] leading-relaxed">
+                      <FileCheck className="w-5 h-5 text-[#0d3b2e] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-[#6c757d] leading-relaxed">
+                  Wijkt het resultaat af van het toepasselijke criterium, dan bespreken we mogelijke verbetering van
+                  verbindingen, uitbreiding van de aardingsvoorziening of aanvullende metingen. Een TerreVolt-rapport
+                  is geen automatische goedkeuring door een keuringsinstantie of netbeheerder.
                 </p>
                 <Link
                   to={CONTACT_URL}
-                  data-cta="Meetrapport aanvragen hub"
-                  className="inline-flex items-center justify-center gap-2 bg-[#9ed42e] text-[#0d3b2e] px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors"
+                  data-cta="Aardingsmeting en meetrapport aanvragen"
+                  data-source-page="/aarding"
+                  data-service="aardingsmeting"
+                  data-cta-location="aarding-meten"
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-[#0d3b2e] text-white px-7 py-4 min-h-[56px] rounded-lg hover:bg-[#1a4a36] transition-colors"
                 >
-                  Meetrapport aanvragen
-                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                  Vraag een aardingsmeting aan
+                  <ArrowRight className="w-5 h-5 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -491,56 +492,26 @@ const AardingAanleggen = () => {
 
         <section id="werkgebied" className="py-16 md:py-24 bg-white scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
           <div className="container mx-auto px-5 sm:px-6 lg:px-12">
-            <div className="max-w-4xl mx-auto text-center mb-12">
-              <div className="inline-flex items-center gap-2 bg-[#0d3b2e] text-[#9ed42e] px-4 py-2 rounded-full text-sm mb-5 tracking-wider uppercase">
-                <MapPin className="w-4 h-4" aria-hidden="true" />
-                Werkgebied
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#0d3b2e] mb-4 hyphens-nl" lang="nl">
-                Aardpen slaan per stad
+            <div className="max-w-4xl mx-auto text-center">
+              <MapPin className="mx-auto mb-4 h-8 w-8 text-[#0d3b2e]" aria-hidden="true" />
+              <h2 className="text-3xl sm:text-4xl text-[#0d3b2e] mb-4 hyphens-nl" lang="nl">
+                Aarding in uw regio aanvragen
               </h2>
               <p className="text-lg text-[#6c757d] leading-relaxed">
-                We bouwen de lokale pagina's stap voor stap uit. Amsterdam is de eerste scherpe stadspagina; de volgende
-                grote steden volgen daarna volgens hetzelfde format.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
-              {lokalePaginas.map((pagina) => (
+                TerreVolt beoordeelt particuliere en zakelijke aanvragen in Nederland op locatie, werkpakket en planning.
+                Voor een appartement, VvE of bedrijfspand in de hoofdstad leest u meer over{" "}
                 <Link
-                  key={pagina.path}
-                  to={pagina.path}
-                  data-cta={`Aardpen slaan ${pagina.plaats} werkgebied`}
-                  className={`block rounded-xl p-6 transition-all duration-300 ${
-                    pagina.plaats === "Amsterdam"
-                      ? "bg-[#f0f7e6] border-2 border-[#9ed42e] hover:shadow-xl"
-                      : "bg-[#f8f9fa] border border-gray-200 hover:border-[#9ed42e] hover:shadow-xl"
-                  }`}
+                  to="/aardpen-slaan-amsterdam"
+                  data-cta="Aarding in Amsterdam vanuit werkgebied"
+                  data-source-page="/aarding"
+                  data-service="aarding-amsterdam"
+                  data-cta-location="werkgebied"
+                  className="font-medium text-[#0d3b2e] underline decoration-[#9ed42e] underline-offset-4"
                 >
-                  {pagina.plaats === "Amsterdam" && (
-                    <span className="inline-flex items-center gap-1.5 bg-[#0d3b2e] text-[#9ed42e] text-[10px] uppercase tracking-wider rounded-full px-3 py-1 mb-3">
-                      <MapPin className="w-3 h-3" aria-hidden="true" />
-                      Actief
-                    </span>
-                  )}
-                  <h3 className="text-xl text-[#0d3b2e] mb-2">Aardpen slaan {pagina.plaats}</h3>
-                  <p className="text-[#6c757d] leading-relaxed mb-4">{pagina.text}</p>
-                  <span className="inline-flex items-center gap-2 text-[#0d3b2e] underline underline-offset-4 decoration-[#9ed42e]">
-                    Bekijk {pagina.plaats}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </span>
+                  aardpen slaan en aarding meten in Amsterdam
                 </Link>
-              ))}
-              <div className="bg-[#f8f9fa] border border-gray-200 rounded-xl p-6">
-                <h3 className="text-xl text-[#0d3b2e] mb-3">Volgende steden</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {komendeSteden.map((stad) => (
-                    <li key={stad} className="bg-white border border-gray-200 rounded-full px-4 py-2 text-[15px] text-[#0d3b2e]">
-                      {stad}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                . Voor andere locaties kunt u uw postcode en foto's via dezelfde aanvraagroute sturen.
+              </p>
             </div>
           </div>
         </section>
@@ -592,6 +563,9 @@ const AardingAanleggen = () => {
                 <Link
                   to={CONTACT_URL}
                   data-cta="Prijsindicatie aanvragen hub eind CTA"
+                  data-source-page="/aarding"
+                  data-service="aarding"
+                  data-cta-location="eind-cta"
                   className="bg-[#9ed42e] text-[#0d3b2e] px-8 py-4 min-h-[56px] rounded-lg hover:bg-[#8bc41f] transition-colors flex items-center justify-center"
                 >
                   Prijsindicatie aanvragen
@@ -653,6 +627,9 @@ const AardingAanleggen = () => {
           <Link
             to={CONTACT_URL}
             data-cta="Prijsindicatie aanvragen hub sticky mobiel"
+            data-source-page="/aarding"
+            data-service="aarding"
+            data-cta-location="sticky-mobiel"
             className="flex items-center justify-center min-h-[52px] rounded-lg bg-[#9ed42e] text-[#0d3b2e] text-xs text-center px-2"
           >
             Prijsindicatie

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { middenspanningFaqs as faqs } from "@/data/seoFaqs.mjs";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { Header } from "@/components/terrevolt/Header";
 import { StickySubnav } from "@/components/terrevolt/StickySubnav";
@@ -10,41 +11,6 @@ import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const faqs = [
-  {
-    q: "Wat is middenspanning?",
-    a: "Middenspanning (MS) is elektrische spanning boven 1.000 volt wisselspanning tot ongeveer 50 kV. In Nederland gaat het in de praktijk vooral om 10 kV en 20 kV netten, waarmee wijken, bedrijventerreinen en grote gebouwen worden gevoed.",
-  },
-  {
-    q: "Hoeveel volt is middenspanning in Nederland?",
-    a: "De meest voorkomende middenspanningsniveaus in Nederland zijn 10 kV en 20 kV. Daarnaast komen 3 kV, 6 kV en 13 kV voor in oudere of industriële netten.",
-  },
-  {
-    q: "Wanneer heb ik een middenspanningsaansluiting nodig?",
-    a: "Zodra je gevraagd vermogen niet meer past binnen een laagspanningsaansluiting — in de praktijk vanaf ongeveer 3x630 A. Denk aan productiebedrijven, datacenters, koel- en vrieshuizen, zorginstellingen, glastuinbouw, laadpleinen en zon- of windprojecten die terugleveren.",
-  },
-  {
-    q: "Wat is een MS-ruimte of transformatorstation?",
-    a: "Een aparte, afsluitbare ruimte met MS-schakelinstallatie (bijvoorbeeld een RMU), transformator en LS-verdeling. Netbeheerders stellen eisen aan afmetingen, toegankelijkheid, ventilatie, brandwerendheid en aarding.",
-  },
-  {
-    q: "Wie mag aan middenspanning werken?",
-    a: "Alleen personen met een passende, persoonsgebonden aanwijzing. Binnen netbeheeromgevingen is dat de BEI BHS; daarbuiten geldt NEN 3840 als basis. TerreVolt stelt per opdracht vast welke aanwijzing, werkplannen en schakelplannen nodig zijn.",
-  },
-  {
-    q: "Wat is het verschil tussen een RMU en een MS-veld?",
-    a: "Een RMU (Ring Main Unit) is een compacte, meestal SF6- of vaste-isolatie-schakelinstallatie met een beperkt aantal velden voor ringnetvoeding. Een MS-veld is één schakelveld binnen een grotere, uitbreidbare installatie in een station.",
-  },
-  {
-    q: "Hoe lang duurt het realiseren van een MS-aansluiting?",
-    a: "Reken vanaf de aanvraag bij de netbeheerder op meerdere maanden tot ruim een jaar, afhankelijk van beschikbare netcapaciteit, tracé, vergunningen en levertijden van installaties. Het montagewerk zelf duurt doorgaans dagen tot enkele weken.",
-  },
-  {
-    q: "Moet een MS-installatie periodiek gekeurd worden?",
-    a: "Ja. Inspectie en onderhoud volgens NEN 3840 (met NEN 3140 voor de laagspanningszijde), inclusief thermografie, controle van beveiligingsinstellingen, aardingsmetingen en beproeving na wijzigingen.",
-  },
-];
-
 const toepassingen = [
   "Bedrijventerreinen en productielocaties met zware machines",
   "Datacenters en serverruimtes met redundante voeding",
@@ -55,30 +21,63 @@ const toepassingen = [
 ];
 
 const werkzaamheden = [
-  { t: "MS-kabelmontage", d: "Eindsluitingen, verbindingsmoffen en kabelinvoer volgens fabrikantvoorschrift en werkplan." },
-  { t: "Stations en RMU's", d: "Plaatsen, aansluiten en renoveren van MS-schakelinstallaties en transformatorstations." },
-  { t: "Schakelwerk", d: "Vrijschakelen, veiligstellen, aarden en kortsluiten binnen bevoegdheid en bedieningsplan." },
-  { t: "Aarding", d: "Aardelektroden, potentiaalvereffening en aardverspreidingsweerstand meten en rapporteren." },
-  { t: "Meten en beproeven", d: "Isolatiemetingen, VLF-beproeving, foutlokalisatie en meetrapportage bij oplevering." },
+  { t: "MS-kabelmontage", d: "Eindsluitingen, verbindingsmoffen en kabelinvoer volgens fabrikantvoorschrift en werkplan.", to: "/diensten/ls-ms-netmontage", link: "Bekijk LS/MS-netmontage", service: "ls-ms-netmontage" },
+  { t: "Stations en RMU's", d: "Plaatsen, aansluiten en renoveren van MS-schakelinstallaties en transformatorstations.", to: "/diensten/stationsrenovatie", link: "Bekijk stationsrenovatie", service: "stationsrenovatie" },
+  { t: "Schakelwerk", d: "Vrijschakelen, veiligstellen, aarden en kortsluiten binnen bevoegdheid en bedieningsplan.", to: "/diensten/schakelwerk", link: "Bekijk schakelwerk", service: "schakelwerk" },
+  { t: "Aarding", d: "Aardelektroden, potentiaalvereffening en aardverspreidingsweerstand meten en rapporteren.", to: "/aarding", link: "Bekijk aarding en metingen", service: "aarding" },
+  { t: "Meten en beproeven", d: "Isolatiemetingen, VLF-beproeving, foutlokalisatie en meetrapportage bij oplevering.", to: "/diensten/meten-en-beproeven", link: "Bekijk meten en beproeven", service: "meten-en-beproeven" },
+];
+
+const CONTACT_URL = "/contact?type=LS%2FMS%20Netmontage&intent=project";
+
+const aansluitStappen = [
+  {
+    title: "Inventariseer de vermogensbehoefte",
+    text: "Breng met een installateur of adviseur de verwachte afname, teruglevering, bestaande aansluiting en toekomstige uitbreidingen in kaart. Zo wordt duidelijk welke capaciteit u wilt aanvragen.",
+  },
+  {
+    title: "Dien de aanvraag bij uw netbeheerder in",
+    text: "Gebruik de geldende aanvraagroute van de netbeheerder op uw locatie en lever de gevraagde gegevens en documenten aan. De aanvraag gaat om de netaansluiting en transportcapaciteit.",
+  },
+  {
+    title: "Laat voorwaarden en planning beoordelen",
+    text: "De netbeheerder beoordeelt de netcapaciteit en verstrekt informatie over offerte, aansluitvoorwaarden en planning. Beschikbaarheid en doorlooptijd zijn dus niet vooraf gegarandeerd.",
+  },
+  {
+    title: "Stem de technische inrichting af",
+    text: "Leg met de betrokken partijen het overdrachtspunt en de taakverdeling vast. Stem de ruimte, RMU of schakelinstallatie, transformator, LS-verdeling, aarding en het kabeltracé op het project af.",
+  },
+  {
+    title: "Voer uit, meet en lever op",
+    text: "Montage, schakelwerkzaamheden, metingen en oplevering volgen de overeengekomen opdracht, werkplannen en verantwoordelijkheden. De oplevering wordt vastgelegd in de afgesproken projectdocumenten.",
+  },
+];
+
+const projectChecklist = [
+  "Projectlocatie en contactgegevens van de betrokken partijen",
+  "Benodigd vermogen, afname en teruglevering, voor zover bekend",
+  "Bestaande of nieuwe aansluiting en gegevens van de eigen netbeheerder",
+  "Beschikbare tekeningen, werkpakket, installatiegegevens en netbeheerderdocumenten",
+  "Gewenste planning, oplevermoment en bekende randvoorwaarden op locatie",
 ];
 
 const Middenspanning = () => {
   usePageMeta({
-    title: "Middenspanning: wat is het en wanneer heb je het nodig | TerreVolt",
+    title: "Middenspanning: aansluiting en uitleg | TerreVolt",
     description:
-      "Wat is middenspanning (10 kV / 20 kV), wanneer heb je een MS-aansluiting nodig en wie mag eraan werken? Uitleg over MS-netten, stations, RMU's, BEI BHS en NEN 3840.",
+      "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering.",
     canonical: "/kennis/middenspanning",
     ogType: "article",
     jsonLd: [
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        headline: "Middenspanning: wat is het en wanneer heb je het nodig",
+        headline: "Middenspanning: uitleg en aansluiting aanvragen",
         description:
-          "Uitleg over middenspanning in Nederland: spanningsniveaus, toepassingen, MS-stations en RMU's, benodigde aanwijzingen en normen.",
+          "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering.",
         inLanguage: "nl-NL",
         datePublished: "2026-08-24",
-        dateModified: "2026-08-24",
+        dateModified: "2026-12-13",
         mainEntityOfPage: `${SITE_URL}/kennis/middenspanning`,
         author: { "@type": "Organization", name: "TerreVolt" },
         publisher: {
@@ -120,12 +119,12 @@ const Middenspanning = () => {
               className="mt-4 font-semibold leading-tight text-white"
               style={{ fontSize: "clamp(1.8rem, 5.5vw, 3rem)" }}
             >
-              Middenspanning: wat is het en wanneer heb je het nodig?
+              Middenspanning: uitleg en aansluiting aanvragen
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Middenspanning is elektrische spanning boven 1.000 volt wisselspanning tot ongeveer 50 kV. In Nederland
-              gaat het meestal om 10 kV of 20 kV. Je hebt een middenspanningsaansluiting nodig zodra je gevraagde
-              vermogen niet meer past binnen een laagspanningsaansluiting — in de praktijk vanaf ongeveer 3x630 A.
+              Middenspanning is een gangbare netbenaming voor distributienetten van onder meer 10 kV en 20 kV. Of een
+              middenspanningsaansluiting bij uw project past, hangt af van uw afname, teruglevering en bestaande situatie.
+              De netbeheerder beoordeelt de aanvraag, netcapaciteit en aansluitvoorwaarden.
             </p>
           </div>
         </section>
@@ -135,6 +134,7 @@ const Middenspanning = () => {
           items={[
             { label: "Wat is het", href: "#wat-is-het" },
             { label: "Wanneer", href: "#wanneer" },
+            { label: "Aansluiting aanvragen", href: "#aansluiting-aanvragen" },
             { label: "Werkzaamheden", href: "#werkzaamheden" },
             { label: "Veiligheid", href: "#veiligheid" },
             { label: "FAQ", href: "#faq" },
@@ -155,9 +155,9 @@ const Middenspanning = () => {
               </p>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {[
-                  "Laagspanning (LS): tot 1.000 V wisselspanning",
-                  "Middenspanning (MS): 1 kV tot circa 50 kV — in NL vooral 10 kV en 20 kV",
-                  "Hoogspanning (HS): vanaf circa 50 kV, transport over lange afstand",
+                  "Laagspanning (LS): tot en met 1.000 V AC of 1.500 V DC",
+                  "Middenspanning (MS): netbenaming voor onder meer 10 kV en 20 kV",
+                  "Hoogspanning (HS): normatief boven 1.000 V AC of 1.500 V DC",
                   "Transformatorstation: zet MS om naar LS voor eindgebruikers",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-[#0d3b2e]/85">
@@ -175,9 +175,13 @@ const Middenspanning = () => {
                 Wanneer heb je een middenspanningsaansluiting nodig?
               </h2>
               <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
-                Zodra je vermogensvraag boven de grens van een grootverbruik-laagspanningsaansluiting uitkomt, of wanneer
-                je substantieel wilt terugleveren, wijst de netbeheerder je een middenspanningsaansluiting toe. Je wordt
-                dan zelf verantwoordelijk voor de MS-ruimte, de transformator en de LS-verdeling achter het overdrachtspunt.
+                Bij een grote afname of teruglevering kan een middenspanningsaansluiting aan de orde komen. De eigen
+                netbeheerder beoordeelt de gevraagde capaciteit, het beschikbare net en de aansluitvoorwaarden. Er is geen
+                universele grens zoals 3x630 A die voor iedere aanvraag het antwoord bepaalt. De verantwoordelijkheden
+                rond overdrachtspunt, MS-ruimte, transformator en LS-verdeling worden per project vastgelegd.
+              </p>
+              <p className="mt-3 leading-relaxed text-[#0d3b2e]/85">
+                Lees hieronder hoe u een <a href="#aansluiting-aanvragen" className="font-medium underline underline-offset-4">middenspanningsaansluiting aanvraagt</a> en welke rol TerreVolt daarbij kan hebben.
               </p>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {toepassingen.map((item) => (
@@ -191,16 +195,91 @@ const Middenspanning = () => {
           </Reveal>
 
           <Reveal>
+            <section id="aansluiting-aanvragen" className="scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
+              <h2 className="text-2xl font-semibold text-[#0d3b2e] sm:text-3xl">
+                Middenspanningsaansluiting aanvragen: stappen en verantwoordelijkheden
+              </h2>
+              <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
+                Een middenspanningsproject raakt de netaansluiting én de installatie erachter. Uw netbeheerder beoordeelt
+                de aanvraag en transportcapaciteit. TerreVolt verleent geen netaansluiting en kan geen netcapaciteit of
+                vaste totale levertijd garanderen. Binnen de overeengekomen opdracht en bevoegdheid voeren wij montage,
+                stationsrenovatie, aarding, schakelwerkzaamheden en metingen uit.
+              </p>
+              <ol className="mt-6 space-y-4">
+                {aansluitStappen.map((stap, index) => (
+                  <li key={stap.title} className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#9ed42e] font-semibold text-[#0d3b2e]">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#0d3b2e]">{stap.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#0d3b2e]/80">{stap.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-5 text-sm leading-relaxed text-[#0d3b2e]/75">
+                Lees ook de uitleg van{" "}
+                <a href="https://www.liander.nl/grootzakelijk/aansluiting/erkende-installateur-inschakelen" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4">
+                  Liander over voorbereiding met een installateur
+                </a>{" "}
+                en de{" "}
+                <a href="https://www.mijnaansluiting.nl/hulp/voorbereiding-aanvraag" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-4">
+                  algemene aanvraagvoorbereiding op Mijnaansluiting.nl
+                </a>
+                . Controleer altijd de actuele route en eisen van uw eigen netbeheerder.
+              </p>
+              <div className="mt-6 rounded-2xl bg-[#f0f7e6] p-5 sm:p-6">
+                <h3 className="text-lg font-semibold text-[#0d3b2e]">Checklist voor uw projectvraag</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#0d3b2e]/80">
+                  Met deze gegevens kan de projectvraag gerichter worden beoordeeld. Niet alles bekend? Vermeld dan wat u al heeft en welke informatie nog wordt opgehaald.
+                </p>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {projectChecklist.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-[#0d3b2e]/85">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#0d3b2e]" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to={CONTACT_URL}
+                  data-cta="Bespreek uw middenspanningsproject"
+                  data-source-page="/kennis/middenspanning"
+                  data-service="ls-ms-netmontage"
+                  data-cta-location="aansluiting-checklist"
+                  className="mt-5 inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-[#0d3b2e] px-6 font-medium text-white transition-colors hover:bg-[#1a4a36]"
+                >
+                  Bespreek uw middenspanningsproject
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal>
             <section id="werkzaamheden" className="scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
               <h2 className="text-2xl font-semibold text-[#0d3b2e] sm:text-3xl">
                 Welk werk komt er bij middenspanning kijken?
               </h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {werkzaamheden.map(({ t, d }) => (
-                  <div key={t} className="rounded-2xl border border-gray-200 bg-white p-5">
+                {werkzaamheden.map(({ t, d, to, link, service }) => (
+                  <Link
+                    key={t}
+                    to={to}
+                    data-cta={link}
+                    data-source-page="/kennis/middenspanning"
+                    data-service={service}
+                    data-cta-location="werkzaamheden"
+                    className="group rounded-2xl border border-gray-200 bg-white p-5 transition-colors hover:border-[#9ed42e]"
+                  >
                     <h3 className="text-base font-semibold text-[#0d3b2e]">{t}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#0d3b2e]/80">{d}</p>
-                  </div>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0d3b2e] underline decoration-[#9ed42e] underline-offset-4">
+                      {link}
+                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                  </Link>
                 ))}
               </div>
             </section>
@@ -243,27 +322,27 @@ const Middenspanning = () => {
           <Reveal>
             <section className="rounded-2xl bg-[#0d3b2e] p-6 sm:p-8">
               <h2 className="text-xl font-semibold text-white sm:text-2xl">
-                Middenspanningswerk uitbesteden of er juist in werken?
+                Uw middenspanningsproject voorbereiden?
               </h2>
               <p className="mt-3 max-w-2xl text-white/85">
-                TerreVolt voert MS-montage, stationsrenovatie, schakelwerk en meetrapportage uit in Noord-Holland,
-                Zuid-Holland, Gelderland en Flevoland. Ben je monteur? We hebben doorlopend vacatures voor elektromonteurs
-                in laag- en middenspanning.
+                Deel de projectlocatie, vermogensbehoefte, bestaande documenten en gewenste planning. TerreVolt beoordeelt
+                welke montage, stationsrenovatie, aarding, schakelwerkzaamheden en metingen binnen de opdracht kunnen passen.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-6">
                 <Link
-                  to="/contact"
+                  to={CONTACT_URL}
+                  data-cta="Bespreek uw middenspanningsproject"
+                  data-source-page="/kennis/middenspanning"
+                  data-service="ls-ms-netmontage"
+                  data-cta-location="eind-cta"
                   className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-lg bg-[#9ed42e] px-7 font-medium text-[#0d3b2e] transition-colors hover:bg-[#8cc022]"
                 >
-                  Projectvraag stellen
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  Bespreek uw middenspanningsproject
+                  <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </Link>
-                <Link
-                  to="/werken-bij"
-                  className="inline-flex min-h-[56px] items-center justify-center rounded-lg border border-white/40 px-7 font-medium text-white transition-colors hover:bg-white/10"
-                >
-                  Bekijk vacatures elektromonteur
-                </Link>
+                <p className="mt-5 text-sm text-white/80">
+                  Werken aan LS/MS in loondienst? <Link to="/werken-bij" className="font-medium text-white underline underline-offset-4">Bekijk de vacatures voor elektromonteurs</Link>.
+                </p>
               </div>
             </section>
           </Reveal>

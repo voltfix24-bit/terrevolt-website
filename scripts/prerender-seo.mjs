@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { aardingFaq, amsterdamFaq, middenspanningFaqs, spanningsniveausFaqs } from "../src/data/seoFaqs.mjs";
 
 const SITE_URL = "https://terrevolt.nl";
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -47,44 +48,18 @@ const organizationJsonLd = {
 };
 
 function page(input) {
+  const jsonLd = [
+    ...(input.jsonLd ?? []),
+    ...(input.faqs?.length ? [faqJsonLd(input.faqs)] : []),
+  ];
   return {
     keywords: [],
     sections: [],
-    jsonLd: [],
     navLinks: sharedNavLinks,
     ...input,
+    jsonLd,
   };
 }
-
-const aardingFaq = [
-  {
-    q: "Wat kost een aardpen laten slaan?",
-    a: "De prijs hangt af van bodem, diepte, bereikbaarheid, aansluiting op de meterkast en of u een meetrapport nodig heeft. Stuur postcode en foto's mee voor een duidelijke prijsindicatie.",
-  },
-  {
-    q: "Wanneer heb ik een aardpen nodig?",
-    a: "Een aardpen is vaak nodig bij een oude woning zonder betrouwbare aarding, een nieuwe meterkast, een laadpaal, zonnepanelen, afkeuring of wanneer aarding via de waterleiding niet meer betrouwbaar is.",
-  },
-  {
-    q: "Krijg ik een meetrapport?",
-    a: "Ja. Als u dat nodig heeft, kan TerreVolt de gemeten aardverspreidingsweerstand, datum, locatie en meetmethode vastleggen voor installateur, keuring, VvE of opleverdossier.",
-  },
-];
-
-const amsterdamFaq = [
-  {
-    q: "Wat kost een aardpen laten slaan in Amsterdam?",
-    a: "De prijs hangt af van grondsoort, benodigde diepte, bereikbaarheid, kabelroute naar de meterkast en of een meetrapport nodig is. Met postcode en foto's kan TerreVolt vooraf gerichter inschatten wat nodig is.",
-  },
-  {
-    q: "Werkt TerreVolt ook voor VvE's en bedrijven in Amsterdam?",
-    a: "Ja. TerreVolt helpt particuliere woningeigenaren, VvE's, installateurs, aannemers en bedrijven met aardpen slaan, aarding meten en meetrapportage.",
-  },
-  {
-    q: "Is oude aarding via de waterleiding nog betrouwbaar?",
-    a: "Daar kunt u niet zomaar op vertrouwen. Zodra een deel van de waterleiding is vervangen door kunststof, kan de aardverbinding onderbroken zijn. Een gemeten aardelektrode is dan de veilige oplossing.",
-  },
-];
 
 const pages = [
   page({
@@ -171,9 +146,9 @@ const pages = [
   }),
   page({
     path: "/diensten/schakelwerk",
-    title: "Schakelwerk en veiligstellen | LS/MS-installaties | TerreVolt BV",
+    title: "Schakelwerk LS/MS en veiligstellen | TerreVolt",
     description:
-      "Veilig in- en uitbedrijf nemen, vrijschakelen, veiligstellen en terugschakelen van LS/MS-installaties volgens geldende procedures.",
+      "Ondersteuning bij vrijschakelen, veiligstellen en inbedrijfname van LS/MS-installaties. Bespreek de werkzaamheden en planning met TerreVolt.",
     keywords: ["schakelwerk", "veiligstellen", "vrijschakelen", "LS installatie", "MS installatie"],
     h1: "Schakelwerk en veiligstellen",
     sections: [
@@ -189,9 +164,9 @@ const pages = [
   }),
   page({
     path: "/aarding",
-    title: "Aardpen laten slaan | Aarding meten met meetrapport | TerreVolt",
+    title: "Aardpen laten slaan en aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan of aarding laten meten? TerreVolt plaatst en controleert aarding voor woningen, laadpalen, zonnepanelen, meterkasten en bedrijven. Meetrapport mogelijk.",
+      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
     keywords: [
       "aardpen slaan",
       "aardpen laten slaan",
@@ -214,12 +189,23 @@ const pages = [
         items: ["Aardpen slaan", "Aarding meten", "Meetrapport mogelijk", "Voor particulieren, VvE's, installateurs en bedrijven", "Werkgebied Nederland"],
       },
       {
-        h2: "Meetrapport en oplevering",
+        h2: "Potentiaalvereffening en de hoofdaardrail",
         paragraphs: [
-          "Na plaatsing of controle kan TerreVolt de aardverspreidingsweerstand meten en de meetwaarden vastleggen. Dat geeft duidelijkheid voor de installateur, netbeheerder, VvE, keuring of beheerder van het pand.",
+          "Potentiaalvereffening verbindt geleidende delen om gevaarlijke spanningsverschillen te beperken. Een aardelektrode maakt verbinding met de aarde en heeft dus een andere functie.",
+          "De hoofdaardrail is een centraal verbindingspunt. Beoordeling kan relevant zijn bij een gewijzigde meterkast, laadpaal, PV-installatie, renovatie, technische ruimte of onduidelijke bestaande verbindingen. TerreVolt is gevestigd in Utrecht en beoordeelt aanvragen op locatie en planning.",
         ],
+        items: ["Doel van potentiaalvereffening", "Verschil met een aardelektrode", "Rol van de hoofdaardrail", "Meetbare oplevering volgens opdracht"],
+      },
+      {
+        h2: "Aarding laten meten: werkwijze, meetrapport en vervolgstappen",
+        paragraphs: [
+          "De meetmethode hangt af van de installatie, het aardingsstelsel en de omstandigheden op locatie. Geen enkele methode is in iedere situatie vanzelfsprekend voldoende en er geldt geen universele 2-ohm-eis.",
+          "Een meetrapport kan meetcondities, meetapparaat, methode, meetpunten, meetwaarden en het toepasselijke beoordelingscriterium beschrijven. Als verbetering nodig is, worden passende vervolgstappen besproken. Deze rapportbeschrijving is geen voorbeeldrapport of keuringsuitslag.",
+        ],
+        items: ["Meetomstandigheden", "Meetapparaat en methode", "Meetpunten en meetwaarden", "Beoordelingscriterium", "Vervolgstappen"],
       },
     ],
+    faqs: aardingFaq,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -236,7 +222,6 @@ const pages = [
           { "@type": "ServiceChannel", name: "Telefonisch contact", servicePhone: { "@type": "ContactPoint", telephone: PHONE } },
         ],
       },
-      faqJsonLd(aardingFaq),
       breadcrumbJsonLd([
         ["Home", "/"],
         ["Aarding", "/aarding"],
@@ -245,9 +230,9 @@ const pages = [
   }),
   page({
     path: "/aardpen-slaan-amsterdam",
-    title: "Aardpen slaan Amsterdam | Aarding meten met meetrapport | TerreVolt",
+    title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
     description:
-      "Aardpen laten slaan in Amsterdam of aarding laten meten? TerreVolt helpt particulieren, installateurs en bedrijven met aardpen, meetrapport, laadpaal, zonnepanelen en meterkast.",
+      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
     keywords: [
       "aardpen slaan Amsterdam",
       "aardpen laten slaan Amsterdam",
@@ -264,8 +249,8 @@ const pages = [
         h2: "Aarding nodig voor woning, VvE of bedrijfspand in Amsterdam",
         paragraphs: [
           "TerreVolt slaat aardpennen en meet aarding in Amsterdam voor woningen, meterkasten, laadpalen, zonnepanelen, VvE's, installateurs en bedrijven.",
-          "Amsterdam kent veel oudere woningen, verbouwingen, appartementen en beperkte ruimtes rond meterkasten. Daarom vraagt TerreVolt bij voorkeur om postcode en foto's, zodat bereikbaarheid, kabelroute en rapportagebehoefte vooraf duidelijk zijn.",
-          "Een meetrapport is mogelijk voor installateur, keuring, VvE, netbeheerder of opleverdossier. TerreVolt werkt ook in Amstelveen, Diemen, Zaandam, Weesp, Haarlem, Hoofddorp en Almere.",
+          "Bij Amsterdamse appartementen en VvE-panden spelen gedeelde voorzieningen, toestemming en toegang een rol. Ook kruipruimte, gevel, stoep en de leidingroute naar de hoofdaardrail bepalen welke aanpak mogelijk is.",
+          "Stuur postcode en foto's van meterkast, route en plaatsingslocatie mee en vermeld parkeerbeperkingen en toegangstijden. Een meetrapport kan meetcondities, methode, meetpunten, waarden en het toepasselijke beoordelingscriterium vastleggen.",
         ],
         items: ["Aardpen slaan Amsterdam", "Aarding meten Amsterdam", "Meetrapport aarding", "Oude waterleiding-aarding vervangen", "Laadpaal en zonnepanelen"],
       },
@@ -276,6 +261,7 @@ const pages = [
         ],
       },
     ],
+    faqs: amsterdamFaq,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -301,7 +287,6 @@ const pages = [
           { "@type": "ServiceChannel", name: "Telefonisch contact", servicePhone: { "@type": "ContactPoint", telephone: PHONE } },
         ],
       },
-      faqJsonLd(amsterdamFaq),
       breadcrumbJsonLd([
         ["Home", "/"],
         ["Aarding", "/aarding"],
@@ -419,9 +404,9 @@ const pages = [
   }),
   page({
     path: "/contact",
-    title: "Contact | Project bespreken met TerreVolt BV",
+    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
     description:
-      "Neem contact op met TerreVolt voor LS/MS-infrastructuur, schakelwerk, stationsrenovatie, netmontage, aarding en metingen.",
+      "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
     keywords: ["contact TerreVolt", "aarding aanvragen", "project bespreken", "TerreVolt telefoon", "TerreVolt email"],
     h1: "Contact met TerreVolt",
     sections: [
@@ -466,38 +451,100 @@ const pages = [
   vacaturePage("/vacatures/werkverantwoordelijke-ls-ms", "Werkverantwoordelijke LS/MS", "Vacature werkverantwoordelijke LS/MS bij TerreVolt voor veilige uitvoering binnen elektrotechnische infrastructuur."),
   page({
     path: "/kennis/middenspanning",
-    title: "Middenspanning | Uitleg, toepassingen en veiligheid | TerreVolt BV",
+    title: "Middenspanning: aansluiting en uitleg | TerreVolt",
     description:
-      "Kennis over middenspanning, toepassingen, veiligheid, stations, kabelwerk en de rol van vakbekwame uitvoering binnen elektrotechnische infrastructuur.",
+      "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering.",
     keywords: ["middenspanning", "MS installatie", "middenspanningsnet", "MS station", "kabelwerk"],
-    h1: "Kennis over middenspanning",
+    h1: "Middenspanning: uitleg en aansluiting aanvragen",
     sections: [
       {
-        h2: "Middenspanning in infrastructuur",
+        h2: "Wat is middenspanning precies?",
         paragraphs: [
-          "Middenspanning wordt gebruikt voor distributie van elektrische energie tussen hoogspanningsnetten, transformatorstations, bedrijven en lokale laagspanningsnetten.",
-          "Vakbekwame uitvoering is belangrijk bij kabelwerk, stations, schakelinstallaties, veiligheid en oplevering van middenspanningsinstallaties.",
+          "Middenspanning is een gangbare netbenaming voor distributienetten van onder meer 10 kV en 20 kV. Normatief valt een installatie boven 1.000 V wisselspanning of 1.500 V gelijkspanning onder hoogspanning.",
+          "Toepassingen zijn onder meer bedrijventerreinen, grote gebouwen, datacenters, laadpleinen en projecten met afname of teruglevering.",
         ],
         items: ["MS-kabels", "Transformatorstations", "Schakelinstallaties", "Veiligstellen", "Oplevering"],
       },
+      {
+        h2: "Middenspanningsaansluiting aanvragen: stappen en verantwoordelijkheden",
+        paragraphs: [
+          "De eigen netbeheerder beoordeelt de aanvraag, netcapaciteit, offerte, aansluitvoorwaarden en planning. TerreVolt verleent geen netaansluiting en garandeert geen netcapaciteit of vaste totale levertijd.",
+          "Binnen de overeengekomen opdracht en bevoegdheid voert TerreVolt montage, stationsrenovatie, aarding, schakelwerkzaamheden en metingen uit.",
+        ],
+        items: [
+          "1. Inventariseer vermogensbehoefte, afname en teruglevering met een installateur of adviseur",
+          "2. Dien de aanvraag in via de geldende route van de eigen netbeheerder",
+          "3. Laat netcapaciteit, offerte, aansluitvoorwaarden en planning beoordelen",
+          "4. Stem overdrachtspunt, ruimte, RMU, transformator, LS-verdeling, aarding en kabeltracé af",
+          "5. Voer montage, metingen en oplevering uit volgens de overeengekomen opdracht",
+        ],
+      },
+      {
+        h2: "Checklist voor uw projectvraag",
+        paragraphs: [
+          "Niet alle gegevens zijn altijd al bekend. Vermeld wat beschikbaar is en welke informatie nog wordt opgehaald.",
+        ],
+        items: ["Projectlocatie", "Benodigd vermogen en afname/teruglevering", "Bestaande of nieuwe aansluiting", "Tekeningen en werkpakket", "Gewenste planning"],
+      },
+    ],
+    navLinks: [
+      { href: "/diensten/ls-ms-netmontage", label: "LS/MS-netmontage" },
+      { href: "/diensten/stationsrenovatie", label: "Stationsrenovatie" },
+      { href: "/diensten/schakelwerk", label: "Schakelwerk" },
+      { href: "/aarding", label: "Aarding" },
+      { href: "/diensten/meten-en-beproeven", label: "Meten en beproeven" },
+      { href: "/contact?type=LS%2FMS%20Netmontage&intent=project", label: "Bespreek uw middenspanningsproject" },
+      { href: "/werken-bij", label: "Vacatures elektromonteur" },
+    ],
+    faqs: middenspanningFaqs,
+    jsonLd: [
+      articleJsonLd("/kennis/middenspanning", "Middenspanning: uitleg en aansluiting aanvragen", "Wanneer is een middenspanningsaansluiting nodig? Lees hoe een MS-installatie werkt en wat komt kijken bij montage, veiligheid en uitvoering."),
+      breadcrumbJsonLd([["Home", "/"], ["Kennis", "/kennis/middenspanning"], ["Middenspanning", "/kennis/middenspanning"]]),
     ],
   }),
   page({
     path: "/kennis/laagspanning-middenspanning-hoogspanning",
-    title: "Laagspanning, middenspanning en hoogspanning | TerreVolt BV",
+    title: "Verschil laag-, midden- en hoogspanning | TerreVolt",
     description:
-      "Uitleg over het verschil tussen laagspanning, middenspanning en hoogspanning en waar deze spanningsniveaus worden toegepast.",
+      "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk.",
     keywords: ["laagspanning", "middenspanning", "hoogspanning", "spanningsniveaus", "elektriciteitsnet"],
-    h1: "Laagspanning, middenspanning en hoogspanning",
+    h1: "Wat is het verschil tussen laagspanning, middenspanning en hoogspanning?",
     sections: [
       {
-        h2: "Verschil tussen spanningsniveaus",
+        h2: "De drie niveaus vergeleken",
         paragraphs: [
-          "Laagspanning, middenspanning en hoogspanning hebben ieder een eigen rol in het elektriciteitsnet. Hoogspanning transporteert grote vermogens over langere afstanden, middenspanning verdeelt energie regionaal en laagspanning brengt stroom naar woningen en bedrijven.",
-          "TerreVolt werkt vooral in de praktische uitvoering rond laag- en middenspanningsinfrastructuur, stations, aansluitingen, metingen en aarding.",
+          "Laagspanning is normatief tot en met 1.000 V wisselspanning of 1.500 V gelijkspanning. Hoogspanning ligt normatief daarboven. Middenspanning is een gangbare netbenaming voor distributieniveaus zoals 10 kV en 20 kV; circa 50 kV is geen universele harde grens.",
+          "In de netbenaming wordt laagspanning gebruikt bij eindgebruikers, middenspanning voor regionale distributie en hoogspanning vooral voor grotere transportnetten. NEN 3840 gebruikt de normatieve grens van meer dan 1.000 V AC of meer dan 1.500 V DC.",
         ],
-        items: ["Laagspanning", "Middenspanning", "Hoogspanning", "Distributienetten", "Stations en aansluitingen"],
+        items: ["Laagspanning: maximaal 1.000 V AC of 1.500 V DC", "Middenspanning: netbenaming, in Nederland vooral 10/20 kV", "Hoogspanning: normatief boven de genoemde grenzen", "1 kV is 1.000 volt"],
       },
+      {
+        h2: "Directe antwoorden over spanningsniveaus",
+        paragraphs: [
+          "Wat is laagspanning? Dat is de categorie tot en met 1.000 V AC of 1.500 V DC; een woning met 230/400 V AC is een bekend voorbeeld.",
+          "Tot welke spanning spreken we over laagspanningsinstallaties? Tot en met dezelfde grenzen voor AC en DC. Hoeveel volt is hoogspanning? Normatief meer dan 1.000 V AC of meer dan 1.500 V DC, terwijl de netbenaming vaak naar transportniveaus zoals 110 kV en hoger verwijst.",
+        ],
+      },
+      {
+        h2: "Drie toepassingen als illustratie",
+        paragraphs: [
+          "Deze algemene voorbeelden zijn geen beschrijvingen van uitgevoerde TerreVolt-projecten.",
+        ],
+        items: ["Woning: 230/400 V laagspanning", "Bedrijf of wijkstation: 10/20 kV middenspanning met transformatie naar LS", "Transportnet: hoge kV-niveaus voor grote vermogens over langere afstanden"],
+      },
+    ],
+    navLinks: [
+      { href: "/kennis/middenspanning#aansluiting-aanvragen", label: "Middenspanningsaansluiting aanvragen" },
+      { href: "/diensten/huisaansluitingen", label: "Huisaansluitingen" },
+      { href: "/diensten/stationsrenovatie", label: "Stationsrenovatie" },
+      { href: "/diensten/ls-ms-netmontage", label: "LS/MS-netmontage" },
+      { href: "/contact?type=LS%2FMS%20Netmontage&intent=project", label: "Bespreek uw LS/MS-project" },
+      { href: "/werken-bij", label: "Vacatures elektromonteur" },
+    ],
+    faqs: spanningsniveausFaqs,
+    jsonLd: [
+      articleJsonLd("/kennis/laagspanning-middenspanning-hoogspanning", "Wat is het verschil tussen laagspanning, middenspanning en hoogspanning?", "Wat is het verschil tussen LS, MS en HS? Bekijk de spanningsniveaus, toepassingen en regels overzichtelijk naast elkaar, met uitleg uit de praktijk."),
+      breadcrumbJsonLd([["Home", "/"], ["Laagspanning, middenspanning en hoogspanning", "/kennis/laagspanning-middenspanning-hoogspanning"]]),
     ],
   }),
 ];
@@ -554,6 +601,26 @@ function faqJsonLd(items) {
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
+  };
+}
+
+function articleJsonLd(pathname, headline, description) {
+  const canonical = `${SITE_URL}${pathname}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    inLanguage: "nl-NL",
+    datePublished: "2026-08-24",
+    dateModified: "2026-12-13",
+    mainEntityOfPage: canonical,
+    author: { "@type": "Organization", name: "TerreVolt" },
+    publisher: {
+      "@type": "Organization",
+      name: "TerreVolt",
+      logo: { "@type": "ImageObject", url: OG_IMAGE },
+    },
   };
 }
 
@@ -619,6 +686,12 @@ function renderSummary(page) {
       </section>`;
     })
     .join("\n");
+  const faqs = page.faqs?.length
+    ? `<section aria-label="Veelgestelde vragen">
+        <h2>Veelgestelde vragen</h2>
+        ${page.faqs.map((item) => `<article><h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p></article>`).join("\n        ")}
+      </section>`
+    : "";
 
   return `
     <main id="seo-prerender" class="seo-prerender" aria-label="Pagina samenvatting">
@@ -626,6 +699,7 @@ function renderSummary(page) {
       <h1>${escapeHtml(page.h1)}</h1>
       <p>${escapeHtml(page.description)}</p>
       ${sections}
+      ${faqs}
     </main>`;
 }
 
@@ -674,6 +748,26 @@ function withPageMeta(baseHtml, page) {
   return html;
 }
 
+function assertVisibleFaqs(html, page) {
+  if (!page.faqs?.length) return;
+  const faqSchemas = [...html.matchAll(/<script type="application\/ld\+json" data-prerender-seo="true">([\s\S]*?)<\/script>/g)]
+    .map((match) => JSON.parse(match[1]))
+    .filter((item) => item["@type"] === "FAQPage");
+  if (faqSchemas.length !== 1) throw new Error(`${page.path}: verwacht precies één FAQPage-schema.`);
+
+  for (const item of page.faqs) {
+    const visibleQuestion = `<h3>${escapeHtml(item.q)}</h3>`;
+    const visibleAnswer = `<p>${escapeHtml(item.a)}</p>`;
+    if (!html.includes(visibleQuestion) || !html.includes(visibleAnswer)) {
+      throw new Error(`${page.path}: zichtbare FAQ ontbreekt voor "${item.q}".`);
+    }
+    const schemaItem = faqSchemas[0].mainEntity.find((entry) => entry.name === item.q);
+    if (schemaItem?.acceptedAnswer?.text !== item.a) {
+      throw new Error(`${page.path}: FAQ JSON-LD wijkt af voor "${item.q}".`);
+    }
+  }
+}
+
 function withRedirect(baseHtml, from, to) {
   const target = `${SITE_URL}${to}`;
   let html = baseHtml;
@@ -703,7 +797,9 @@ async function writeHtml(pathname, html) {
 const baseHtml = await readFile(indexPath, "utf8");
 
 for (const item of pages) {
-  await writeHtml(item.path, withPageMeta(baseHtml, item));
+  const html = withPageMeta(baseHtml, item);
+  assertVisibleFaqs(html, item);
+  await writeHtml(item.path, html);
 }
 
 for (const [from, to] of redirects) {

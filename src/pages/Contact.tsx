@@ -82,7 +82,11 @@ const intentToRequestType: Record<"project" | "monteur" | "sollicitatie", string
 };
 
 const Contact = () => {
-  usePageMeta("Contact | Project bespreken met TerreVolt BV", "Neem contact op met TerreVolt voor LS/MS-infrastructuur, schakelwerk, stationsrenovatie, netmontage, aarding en metingen.", "/contact");
+  usePageMeta(
+    "Contact TerreVolt | Bespreek uw LS/MS-project",
+    "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
+    "/contact",
+  );
 
   const [submitting, setSubmitting] = useState(false);
   const [file, setFile] = useState<File | null>(null);
