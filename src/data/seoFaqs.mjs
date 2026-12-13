@@ -56,7 +56,7 @@ export const spanningsniveausFaqs = [
     a: "kV staat voor kilovolt: 1 kV is 1.000 volt. Een spanning van 10 kV is dus 10.000 volt. De aanduiding zegt nog niets over wisselspanning of gelijkspanning; dat wordt er afzonderlijk bij vermeld.",
   },
   {
-    q: "Waarom wordt elektriteit op hoge spanning getransporteerd?",
+    q: "Waarom wordt elektriciteit op hoge spanning getransporteerd?",
     a: "Bij hogere spanning is voor hetzelfde vermogen minder stroom nodig. Omdat de warmteverliezen in een geleider met het kwadraat van de stroom toenemen, beperkt een hogere spanning de transportverliezen.",
   },
   {
