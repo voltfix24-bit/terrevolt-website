@@ -161,6 +161,23 @@ function normalizeJsonLd(jsonLd?: Record<string, unknown> | Record<string, unkno
   return normalizeStructuredValue(jsonLd) as Record<string, unknown> | Record<string, unknown>[];
 }
 
+/**
+ * Lovable preview-/sandboxhosts krijgen noindex,nofollow; echte productiedomeinen niet.
+ * Draftpreviews kunnen genummerd zijn (id-preview-1--<id>) naast de klassieke
+ * id-preview--<id>, dus die optionele reeks mag niet ontbreken in de detectie.
+ */
+const PREVIEW_HOST_PATTERN = /^id-preview(?:-[a-z0-9]+)?--/i;
+
+export function isPreviewHostname(host: string): boolean {
+  return (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    PREVIEW_HOST_PATTERN.test(host) ||
+    host.endsWith(".lovableproject.com") ||
+    host.endsWith(".sandbox.lovable.dev")
+  );
+}
+
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -241,12 +258,7 @@ export function usePageMeta(
 
     // Alleen preview-/sandbox-omgevingen op noindex; alle live domeinen indexeerbaar.
     const host = typeof window !== "undefined" ? window.location.hostname : "";
-    const isPreviewHost =
-      host === "localhost" ||
-      host === "127.0.0.1" ||
-      host.includes("-preview--") ||
-      host.endsWith(".lovableproject.com") ||
-      host.endsWith(".sandbox.lovable.dev");
+    const isPreviewHost = isPreviewHostname(host);
     upsertMeta("name", "robots", meta.noindex || isPreviewHost ? "noindex, nofollow" : "index, follow");
 
     setJsonLd(normalizeJsonLd(meta.jsonLd));
