@@ -86,9 +86,9 @@ const prijsFactoren = [
 
 const AardingAanleggen = () => {
   usePageMeta({
-    title: "Aardpen laten slaan en aarding meten | TerreVolt",
+    title: "Aarding aanleggen, meten of herstellen | TerreVolt",
     description:
-      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
+      "Aardpen nodig of uw aarding laten controleren? TerreVolt helpt bij aanleg, meting en herstel. Bekijk de werkwijze en vraag een prijsindicatie aan.",
     canonical: PAGE_PATH,
     jsonLd: [
       {

@@ -83,8 +83,8 @@ const intentToRequestType: Record<"project" | "monteur" | "sollicitatie", string
 
 const Contact = () => {
   usePageMeta(
-    "Contact TerreVolt | Bespreek uw LS/MS-project",
-    "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
+    "Contact TerreVolt | Aarding of infraproject aanvragen",
+    "Aardpen, aardingsmeting of LS/MS-project bespreken? Stuur uw locatie, wensen en foto’s. Neem contact op met TerreVolt via telefoon, WhatsApp of formulier.",
     "/contact",
   );
 

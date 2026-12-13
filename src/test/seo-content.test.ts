@@ -33,8 +33,8 @@ const cases = [
   {
     route: "/aarding",
     page: "src/pages/diensten/AardingAanleggen.tsx",
-    title: "Aardpen laten slaan en aarding meten | TerreVolt",
-    description: "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
+    title: "Aarding aanleggen, meten of herstellen | TerreVolt",
+    description: "Aardpen nodig of uw aarding laten controleren? TerreVolt helpt bij aanleg, meting en herstel. Bekijk de werkwijze en vraag een prijsindicatie aan.",
   },
   {
     route: "/diensten/schakelwerk",
@@ -45,8 +45,8 @@ const cases = [
   {
     route: "/contact",
     page: "src/pages/Contact.tsx",
-    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
-    description: "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
+    title: "Contact TerreVolt | Aarding of infraproject aanvragen",
+    description: "Aardpen, aardingsmeting of LS/MS-project bespreken? Stuur uw locatie, wensen en foto’s. Neem contact op met TerreVolt via telefoon, WhatsApp of formulier.",
   },
 ];
 

@@ -45,14 +45,14 @@ const META_OVERRIDES: Record<string, SeoMetaOverride> = {
       "Ondersteuning bij vrijschakelen, veiligstellen en inbedrijfname van LS/MS-installaties. Bespreek de werkzaamheden en planning met TerreVolt.",
   },
   "/aarding": {
-    title: "Aardpen laten slaan en aarding meten | TerreVolt",
+    title: "Aarding aanleggen, meten of herstellen | TerreVolt",
     description:
-      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
+      "Aardpen nodig of uw aarding laten controleren? TerreVolt helpt bij aanleg, meting en herstel. Bekijk de werkwijze en vraag een prijsindicatie aan.",
   },
   "/aardpen-slaan-amsterdam": {
-    title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
+    title: "Aardpen laten slaan in Amsterdam | TerreVolt",
     description:
-      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
+      "Aardpen laten slaan in Amsterdam? Aanleg en meting voor woningen, VvE’s en bedrijven. Stuur postcode en foto’s voor een prijsindicatie.",
   },
   "/diensten/meten-en-beproeven": {
     title: "Meten en beproeven | Aardingsmetingen | TerreVolt",
@@ -85,9 +85,9 @@ const META_OVERRIDES: Record<string, SeoMetaOverride> = {
       "Bekijk 6 vacatures in loondienst: elektromonteur LS/MS, aardingsmonteur, huisaansluitingen en werkverantwoordelijke. Salaris zichtbaar, opleidingen betaald.",
   },
   "/contact": {
-    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
+    title: "Contact TerreVolt | Aarding of infraproject aanvragen",
     description:
-      "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
+      "Aardpen, aardingsmeting of LS/MS-project bespreken? Stuur uw locatie, wensen en foto’s. Neem contact op met TerreVolt via telefoon, WhatsApp of formulier.",
   },
   "/privacy": {
     title: "Privacyverklaring | TerreVolt",

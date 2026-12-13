@@ -124,9 +124,9 @@ const doelgroepen = [
 
 const AardpenSlaanAmsterdam = () => {
   usePageMeta({
-    title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
+    title: "Aardpen laten slaan in Amsterdam | TerreVolt",
     description:
-      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
+      "Aardpen laten slaan in Amsterdam? Aanleg en meting voor woningen, VvE’s en bedrijven. Stuur postcode en foto’s voor een prijsindicatie.",
     canonical: PAGE_PATH,
     jsonLd: [
       {

@@ -164,9 +164,9 @@ const pages = [
   }),
   page({
     path: "/aarding",
-    title: "Aardpen laten slaan en aarding meten | TerreVolt",
+    title: "Aarding aanleggen, meten of herstellen | TerreVolt",
     description:
-      "Aardpen nodig of uw aarding laten meten? TerreVolt helpt woningen, VvE’s en bedrijven. Vraag een prijsindicatie aan met postcode en foto’s.",
+      "Aardpen nodig of uw aarding laten controleren? TerreVolt helpt bij aanleg, meting en herstel. Bekijk de werkwijze en vraag een prijsindicatie aan.",
     keywords: [
       "aardpen slaan",
       "aardpen laten slaan",
@@ -230,9 +230,9 @@ const pages = [
   }),
   page({
     path: "/aardpen-slaan-amsterdam",
-    title: "Aardpen slaan Amsterdam | Aarding meten | TerreVolt",
+    title: "Aardpen laten slaan in Amsterdam | TerreVolt",
     description:
-      "Aardpen of aardingsmeting in Amsterdam nodig? Vraag een prijsindicatie met postcode en foto’s. Voor woningen, VvE’s en bedrijven.",
+      "Aardpen laten slaan in Amsterdam? Aanleg en meting voor woningen, VvE’s en bedrijven. Stuur postcode en foto’s voor een prijsindicatie.",
     keywords: [
       "aardpen slaan Amsterdam",
       "aardpen laten slaan Amsterdam",
@@ -404,9 +404,9 @@ const pages = [
   }),
   page({
     path: "/contact",
-    title: "Contact TerreVolt | Bespreek uw LS/MS-project",
+    title: "Contact TerreVolt | Aarding of infraproject aanvragen",
     description:
-      "Montagecapaciteit, stationsrenovatie, schakelwerk of aarding nodig? Stuur uw projectlocatie, werkzaamheden en planning. Neem contact op met TerreVolt.",
+      "Aardpen, aardingsmeting of LS/MS-project bespreken? Stuur uw locatie, wensen en foto’s. Neem contact op met TerreVolt via telefoon, WhatsApp of formulier.",
     keywords: ["contact TerreVolt", "aarding aanvragen", "project bespreken", "TerreVolt telefoon", "TerreVolt email"],
     h1: "Contact met TerreVolt",
     sections: [
