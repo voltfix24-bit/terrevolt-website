@@ -199,8 +199,8 @@ const pages = [
       {
         h2: "Aarding laten meten: werkwijze, meetrapport en vervolgstappen",
         paragraphs: [
-          "De meetmethode hangt af van de installatie, het aardingsstelsel en de omstandigheden op locatie. Geen enkele methode is in iedere situatie vanzelfsprekend voldoende en er geldt geen universele 2-ohm-eis.",
-          "Een meetrapport kan meetcondities, meetapparaat, methode, meetpunten, meetwaarden en het toepasselijke beoordelingscriterium beschrijven. Als verbetering nodig is, worden passende vervolgstappen besproken. Deze rapportbeschrijving is geen voorbeeldrapport of keuringsuitslag.",
+          "De meetmethode en eventuele aanvullende metingen worden afgestemd op het aardingsstelsel en de locatie.",
+          "Een meetrapport kan meetcondities, meetapparaat, methode, meetpunten, meetwaarden en het toepasselijke beoordelingscriterium beschrijven. Als verbetering nodig is, worden passende vervolgstappen besproken.",
         ],
         items: ["Meetomstandigheden", "Meetapparaat en methode", "Meetpunten en meetwaarden", "Beoordelingscriterium", "Vervolgstappen"],
       },
@@ -468,8 +468,7 @@ const pages = [
       {
         h2: "Middenspanningsaansluiting aanvragen: stappen en verantwoordelijkheden",
         paragraphs: [
-          "De eigen netbeheerder beoordeelt de aanvraag, netcapaciteit, offerte, aansluitvoorwaarden en planning. TerreVolt verleent geen netaansluiting en garandeert geen netcapaciteit of vaste totale levertijd.",
-          "Binnen de overeengekomen opdracht en bevoegdheid voert TerreVolt montage, stationsrenovatie, aarding, schakelwerkzaamheden en metingen uit.",
+          "Uw netbeheerder beoordeelt de aanvraag, transportcapaciteit en aansluitvoorwaarden. TerreVolt ondersteunt de afgesproken technische uitvoering met montage, stationsrenovatie, aarding, schakelwerkzaamheden en metingen, binnen de overeengekomen opdracht en bevoegdheid.",
         ],
         items: [
           "1. Inventariseer vermogensbehoefte, afname en teruglevering met een installateur of adviseur",

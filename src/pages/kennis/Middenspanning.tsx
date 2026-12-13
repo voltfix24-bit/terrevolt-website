@@ -176,8 +176,7 @@ const Middenspanning = () => {
               </h2>
               <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
                 Bij een grote afname of teruglevering kan een middenspanningsaansluiting aan de orde komen. De eigen
-                netbeheerder beoordeelt de gevraagde capaciteit, het beschikbare net en de aansluitvoorwaarden. Er is geen
-                universele grens zoals 3x630 A die voor iedere aanvraag het antwoord bepaalt. De verantwoordelijkheden
+                netbeheerder beoordeelt de gevraagde capaciteit, het beschikbare net en de aansluitvoorwaarden. De verantwoordelijkheden
                 rond overdrachtspunt, MS-ruimte, transformator en LS-verdeling worden per project vastgelegd.
               </p>
               <p className="mt-3 leading-relaxed text-[#0d3b2e]/85">
@@ -200,10 +199,9 @@ const Middenspanning = () => {
                 Middenspanningsaansluiting aanvragen: stappen en verantwoordelijkheden
               </h2>
               <p className="mt-4 leading-relaxed text-[#0d3b2e]/85">
-                Een middenspanningsproject raakt de netaansluiting én de installatie erachter. Uw netbeheerder beoordeelt
-                de aanvraag en transportcapaciteit. TerreVolt verleent geen netaansluiting en kan geen netcapaciteit of
-                vaste totale levertijd garanderen. Binnen de overeengekomen opdracht en bevoegdheid voeren wij montage,
-                stationsrenovatie, aarding, schakelwerkzaamheden en metingen uit.
+                Uw netbeheerder beoordeelt de aanvraag, transportcapaciteit en aansluitvoorwaarden. TerreVolt ondersteunt
+                de afgesproken technische uitvoering met montage, stationsrenovatie, aarding, schakelwerkzaamheden en
+                metingen, binnen de overeengekomen opdracht en bevoegdheid.
               </p>
               <ol className="mt-6 space-y-4">
                 {aansluitStappen.map((stap, index) => (

@@ -511,7 +511,7 @@ const AardpenSlaanAmsterdam = () => {
                   loading="lazy"
                   className="w-full h-auto rounded-2xl border border-white/15 object-cover"
                 />
-                <p className="mt-3 text-sm text-white/70">Eigen foto van meetapparatuur; dit is geen meetrapport of keuringsuitslag.</p>
+                <p className="mt-3 text-sm text-white/70">Aardingsmeter met aangesloten meetsnoeren.</p>
               </div>
             </div>
           </div>

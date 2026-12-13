@@ -425,14 +425,12 @@ const AardingAanleggen = () => {
                     Aarding laten meten: werkwijze, meetrapport en vervolgstappen
                   </h2>
                   <p className="text-white/80 leading-relaxed mb-5">
-                    Een professionele beoordeling begint bij de installatie en de situatie op locatie. De gekozen
-                    meetmethode hangt onder meer af van het aardingsstelsel, de bereikbaarheid en de omstandigheden
-                    tijdens de meting. Geen enkele methode is in iedere situatie vanzelfsprekend voldoende.
+                    Een professionele beoordeling begint bij de installatie en de situatie op locatie. De meetmethode
+                    en eventuele aanvullende metingen worden afgestemd op het aardingsstelsel en de locatie.
                   </p>
                   <p className="text-white/80 leading-relaxed">
                     We leggen vast welke meetcondities en meetpunten gelden, welk meetapparaat en welke methode zijn
-                    gebruikt en welke meetwaarde daaruit volgt. Het toepasselijke beoordelingscriterium hoort daarbij:
-                    er geldt geen universele 2-ohm-eis voor iedere installatie.
+                    gebruikt en welke meetwaarde daaruit volgt. Het toepasselijke beoordelingscriterium hoort daarbij.
                   </p>
                 </div>
                 <div>
@@ -444,15 +442,15 @@ const AardingAanleggen = () => {
                     loading="lazy"
                     className="w-full h-auto rounded-2xl border border-white/15 object-cover"
                   />
-                  <p className="mt-3 text-sm text-white/70">Eigen foto van meetapparatuur; dit is geen meetrapport of keuringsuitslag.</p>
+                  <p className="mt-3 text-sm text-white/70">Aardingsmeter met aangesloten meetsnoeren.</p>
                 </div>
               </div>
 
               <div id="meetrapport" className="mt-10 rounded-2xl bg-white p-6 sm:p-8 scroll-mt-[10rem] sm:scroll-mt-[11.5rem]">
                 <h3 className="text-2xl text-[#0d3b2e]">Wat staat in een meetrapport?</h3>
                 <p className="mt-3 text-[#6c757d] leading-relaxed">
-                  Dit is een beschrijving van mogelijke rapportonderdelen, geen voorbeeldrapport of verslag van een
-                  uitgevoerd project. De definitieve inhoud sluit aan op de installatie en de overeengekomen opdracht.
+                  Als rapportage onderdeel is van de opdracht, leggen we de meting vast in een overzichtelijk meetrapport.
+                  De inhoud wordt afgestemd op de installatie en de overeengekomen werkzaamheden.
                 </p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {[
@@ -471,8 +469,7 @@ const AardingAanleggen = () => {
                 </ul>
                 <p className="mt-5 text-[#6c757d] leading-relaxed">
                   Wijkt het resultaat af van het toepasselijke criterium, dan bespreken we mogelijke verbetering van
-                  verbindingen, uitbreiding van de aardingsvoorziening of aanvullende metingen. Een TerreVolt-rapport
-                  is geen automatische goedkeuring door een keuringsinstantie of netbeheerder.
+                  verbindingen, uitbreiding van de aardingsvoorziening of aanvullende metingen.
                 </p>
                 <Link
                   to={CONTACT_URL}
